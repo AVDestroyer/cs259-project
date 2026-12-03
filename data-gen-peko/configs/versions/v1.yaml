@@ -1,0 +1,8 @@
+dataset_name: peko
+gen_params:
+  num_cells: 256
+  net_degree_counts:
+    "2": 360
+    "3": 120
+    "4": 40
+  alpha: 0.0
