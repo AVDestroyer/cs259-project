@@ -1,0 +1,6 @@
+[submodule "chipdiffusion"]
+	path = chipdiffusion
+	url = https://github.com/vint-1/chipdiffusion.git
+[submodule "flowplace"]
+	path = flowplace
+	url = https://github.com/lamda-bbo/flowplace.git
