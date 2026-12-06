@@ -4,3 +4,6 @@
 [submodule "flowplace"]
 	path = flowplace
 	url = https://github.com/lamda-bbo/flowplace.git
+[submodule "ddpoplace"]
+	path = ddpoplace
+	url = https://github.com/AIbotLab/DDPOPlace.git

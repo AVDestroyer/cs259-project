@@ -4,10 +4,11 @@ Upstream implementations, pinned as Git submodules:
 
 - [ChipDiffusion](chipdiffusion/README.md) — [paper](https://proceedings.mlr.press/v267/lee25y.html)
 - [FlowPlace](flowplace/README.md) — [paper](https://arxiv.org/abs/2604.23658)
+- [DDPOPlace](ddpoplace/README.md) — [implementation report](DDPO_IMPLEMENTATION_REPORT.md), [code and results review](DDPOPLACE_REVIEW.md)
 
 For a fresh checkout, use `git clone --recurse-submodules <this-project-url>`, or run `git submodule update --init --recursive` after cloning.
 
-Start each command block from the parent project directory on a machine with a CUDA GPU and Conda. Each repository supplies its own `environment.yaml` (Python 3.10.4, PyTorch 2.2.1). The commands below use the upstream implementations and settings. Dataset generation, training, and checkpoints write inside the corresponding repository.
+Start each command block from the parent project directory on a machine with a CUDA GPU and Conda. Each repository supplies its own `environment.yaml` (Python 3.10.4, PyTorch 2.2.1). The commands below use the upstream implementations and settings. The DDPOPlace block stages a temporary run copy and saves its checkpoints at the project root; the other upstream commands write inside their corresponding repositories.
 
 ## ChipDiffusion
 
@@ -34,6 +35,44 @@ PYTHONPATH=chipdiffusion python data-gen-peku/generate_parallel.py versions@_glo
 ```
 
 The scripts live in this parent project. They write ChipDiffusion-compatible datasets to its ignored `data-gen/outputs/peko.61` and `data-gen/outputs/peku.61` directories so its unmodified loader can find them. Each defaults to 40,000 training and 2,000 validation examples. To train, run the `diffusion/train_graph.py` command above from `chipdiffusion`, replacing `task=v1.61` with `task=peko.61` or `task=peku.61`. The default configs use 256 cells and illustrative net-degree counts; set `gen_params.num_cells` and `gen_params.net_degree_counts` to the desired benchmark statistics. Reproducing the papers' original benchmark distributions requires their ISPD98 net-degree vectors. PEKU's fraction of randomly connected nets is `gen_params.alpha` (default `0.05`).
+
+## DDPOPlace fine-tuning on PEKO or PEKU data
+
+First generate the chosen dataset above and train a ChipDiffusion `continuous_diffusion` model on it. For example, from the project root:
+
+```bash
+cd chipdiffusion
+conda activate chipdiffusion
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python diffusion/train_graph.py method=train_large task=peko.61 logger.wandb=False
+cd ..
+```
+
+This writes a checkpoint under `chipdiffusion/logs/diffusion_debug/peko.61.train_large.61/`; `best.ckpt` is selected by ChipDiffusion's validation diffusion loss. Use `task=peku.61` for PEKU. The model architecture must match DDPOPlace's default large graph diffusion model.
+
+The following commands run the **released DDPOPlace trainer** on that same dataset and load the trained ChipDiffusion weights. Set `DATASET=peku.61` to use PEKU instead. Run this block from the project root, after the chosen dataset and checkpoint exist:
+
+```bash
+PROJECT_ROOT="$(pwd)"
+DATASET=peko.61
+DATASET_DIR="$PROJECT_ROOT/chipdiffusion/data-gen/outputs/$DATASET"
+CKPT="$PROJECT_ROOT/chipdiffusion/logs/diffusion_debug/${DATASET}.train_large.61/best.ckpt"
+ls -l "$DATASET_DIR/config.yaml" "$CKPT"
+
+conda env create -f ddpoplace/environment.yaml  # skip if already created
+conda activate DDPOPlace
+
+RUN_DIR="$(mktemp -d /tmp/ddpoplace-run.XXXXXX)"
+git -C "$PROJECT_ROOT/ddpoplace" archive HEAD | tar -x -C "$RUN_DIR"
+mkdir -p "$RUN_DIR/data-gen/outputs"
+ln -s "$DATASET_DIR" "$RUN_DIR/data-gen/outputs/$DATASET"
+cd "$RUN_DIR"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python diffusion/train_graph.py \
+    method=ddpo task="$DATASET" mode@_global_=ddpo \
+    from_checkpoint="$CKPT" log_dir="$PROJECT_ROOT/ddpoplace-runs" \
+    time_stamp=run1 logger.wandb=False
+```
+
+Check the startup log for the exact message `successfully loaded state dict for model`; if it is absent, stop because the checkpoint may not have loaded. Change `time_stamp` for another run. DDPOPlace reads synthetic data relative to its own source directory, so the temporary source copy and data link let it use ChipDiffusion's pickles without modifying either submodule. Checkpoints go to `ddpoplace-runs/<task>.ddpo.61/run1/`. The temporary source copy can be removed after training; the checkpoints remain at the project root. The [review](DDPOPLACE_REVIEW.md) identifies implementation issues to account for when interpreting results, and the default legality gate may reject many trajectories on tightly packed PEKO/PEKU layouts. The command and Hydra overrides were checked in a temporary source copy, but training has not been run end to end because this checkout has no generated dataset or trained checkpoint yet.
 
 ## FlowPlace
 
