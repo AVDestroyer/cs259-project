@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import pickle
+import statistics
 import sys
 
 import numpy as np
@@ -64,17 +65,92 @@ def score(x: torch.Tensor, prepared) -> dict:
     }
 
 
+def verify_hierarchy_graph(prepared, hierarchy: Path) -> None:
+    """Reject scoring a different finest graph from the one used for sampling."""
+    saved = torch.load(hierarchy / "level_512.pt", map_location="cpu", weights_only=False)["condition"]
+    for key in ("x", "edge_index", "edge_attr", "edge_pin_id", "is_ports", "is_macros", "cluster_map"):
+        if not torch.equal(prepared.condition[key], saved[key]):
+            raise ValueError(f"hierarchy level_512.pt does not match the selected graph: {key}")
+    if list(prepared.condition.chip_size) != list(saved.chip_size):
+        raise ValueError("hierarchy chip size does not match the selected graph")
+
+
+def summarize_runs(root: Path, start: int, expected_calls: int, seeds: list[int]) -> dict:
+    """Aggregate paired flat/mPL comparisons already written by this evaluator."""
+    records = []
+    for seed in seeds:
+        folder = root / f"seed_{seed}"
+        flat_meta = json.loads((folder / "flat/metrics.json").read_text())
+        mpl_meta = json.loads((folder / "mpl/metrics.json").read_text())
+        if flat_meta["denoiser_calls"] != expected_calls or mpl_meta["denoiser_calls"] != expected_calls:
+            raise ValueError(f"denoiser-call budget mismatch for seed {seed}")
+        if flat_meta["start"] != 512 or mpl_meta["start"] != start:
+            raise ValueError(f"starting-level mismatch for seed {seed}")
+        if flat_meta["seed"] != seed or mpl_meta["seed"] != seed:
+            raise ValueError(f"seed mismatch for seed {seed}")
+        for key in ("checkpoint", "config", "hierarchy", "legalizer"):
+            if flat_meta[key] != mpl_meta[key]:
+                raise ValueError(f"{key} mismatch for seed {seed}")
+        pre = json.loads((folder / "prelegalization.json").read_text())["results"]
+        post = json.loads((folder / "postlegalization.json").read_text())["results"]
+        records.append({
+            "seed": seed,
+            "prelegalization_hpwl_improvement_percent": -pre["mpl"]["hpwl_change_vs_baseline_percent"],
+            "postlegalization_hpwl_improvement_percent": -post["mpl"]["hpwl_change_vs_baseline_percent"],
+            "flat_final_legality": post["flat"]["legality"],
+            "mpl_final_legality": post["mpl"]["legality"],
+            "flat_seconds": flat_meta["elapsed_seconds"],
+            "mpl_seconds": mpl_meta["elapsed_seconds"],
+        })
+    fields = [key for key in records[0] if key != "seed"]
+    return {
+        "start": start,
+        "denoiser_calls_per_method": expected_calls,
+        "seeds": seeds,
+        "mean": {key: statistics.mean(row[key] for row in records) for key in fields},
+        "median": {key: statistics.median(row[key] for row in records) for key in fields},
+        "per_seed": records,
+    }
+
+
+def emit(payload: dict, output: Path | None) -> None:
+    if output is not None:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(payload, indent=2) + "\n")
+    print(json.dumps(payload, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--graph", type=Path, default=DEFAULT_INPUT / "graph0.pickle")
     parser.add_argument("--placement", type=Path, default=DEFAULT_INPUT / "output0.pickle",
                         help="benchmark placement needed by the graph adapter for port coordinates")
-    parser.add_argument("--sample", action="append", required=True, metavar="LABEL=PATH",
+    parser.add_argument("--sample", action="append", default=[], metavar="LABEL=PATH",
                         help="repeat for baseline and each multilevel run")
     parser.add_argument("--baseline", default="flat", help="label used for HPWL differences")
+    parser.add_argument("--verify-hierarchy", type=Path, help="check that level_512.pt matches --graph")
+    parser.add_argument("--verify-only", action="store_true", help="check graph identity without scoring samples")
+    parser.add_argument("--summary-root", type=Path, help="summarize seed_*/ results from paired runs")
+    parser.add_argument("--start", type=int, choices=(64, 128, 256), help="mPL starting level for summary")
+    parser.add_argument("--expected-calls", type=int, help="denoiser calls per method for summary")
+    parser.add_argument("--seed", action="append", type=int, default=[], help="seed to include in summary; repeat")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
+    if args.summary_root is not None:
+        if args.start is None or args.expected_calls is None or args.expected_calls < 1 or not args.seed:
+            parser.error("--summary-root requires --start, positive --expected-calls, and at least one --seed")
+        emit(summarize_runs(args.summary_root, args.start, args.expected_calls, args.seed), args.output)
+        return
     prepared = load_clustered_graph(args.graph, args.placement)
+    if args.verify_hierarchy is not None:
+        verify_hierarchy_graph(prepared, args.verify_hierarchy)
+    if args.verify_only:
+        if args.verify_hierarchy is None:
+            parser.error("--verify-only requires --verify-hierarchy")
+        emit({"graph": str(args.graph), "hierarchy": str(args.verify_hierarchy), "verified": True}, args.output)
+        return
+    if not args.sample:
+        parser.error("provide at least one --sample, or use --verify-only or --summary-root")
     results = {}
     for entry in args.sample:
         if "=" not in entry:
@@ -90,10 +166,7 @@ def main() -> None:
     for result in results.values():
         result["hpwl_change_vs_baseline_percent"] = 100 * (result["hpwl_physical"] / flat_hpwl - 1)
     payload = {"graph": str(args.graph), "baseline": args.baseline, "results": results}
-    if args.output is not None:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(payload, indent=2) + "\n")
-    print(json.dumps(payload, indent=2))
+    emit(payload, args.output)
 
 
 if __name__ == "__main__":

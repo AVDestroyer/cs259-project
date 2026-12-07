@@ -18,6 +18,16 @@ Common script settings are `DEVICE`, `SEED`, `NOISE_T`, `REFINE_STEPS`, `TOTAL_D
 NOISE_T=0.1 SEED=7 TOTAL_DENOISER_CALLS=1200 bash scripts/run_pipeline.sh
 ```
 
+## Compare one starting level with flat ChipDiffusion
+
+Use an existing graph and hierarchy to compare one mPL schedule against flat 512 sampling. The script checks that the hierarchy's finest graph is the exact graph used for both placements and scoring. It matches denoiser-call counts and uses the same checkpoint, seed, and final legalizer. It writes per-seed comparisons before and after legalization, plus a `summary.json` with HPWL improvement, legality, and runtime.
+
+```bash
+bash scripts/evaluate_start.sh --start 256 --seed 91
+```
+
+`--start` accepts `64`, `128`, or `256`; repeat `--seed` for paired trials, and use `--device cpu|cuda` or `--output DIR` as needed. The default is one seed and CUDA. Settings such as `TOTAL_DENOISER_CALLS` (1000), `REFINE_STEPS` (100), `NOISE_T` (0.2), `INTERPOLATION` (`parent`), and `LEGALIZER` (`scheduled`) can be set as environment variables. Results go to `mPL/vcycle/data/eval-start<start>/` by default. A single seed is a pipeline check; use several seeds for a performance claim.
+
 ## Run stages separately
 
 1. **Prepare and check the netlist.** `prepare_ibm.py` calls ChipDiffusion's parser and hMetis to create `initialize/data/processed/graph/raw.cluster512.v1/graph0.pickle` and `output0.pickle`. The graph adapter normalizes the graph, reconstructs multi-pin nets, and checks pin-aware HPWL. `output0.pickle` supplies benchmark reference coordinates for checking and fixed ports; movable model input is zeroed.
@@ -55,6 +65,6 @@ NOISE_T=0.1 SEED=7 TOTAL_DENOISER_CALLS=1200 bash scripts/run_pipeline.sh
      --baseline flat --output mPL/vcycle/data/comparison.json
    ```
 
-   Use `--graph` and `--placement` to select another prepared netlist. Evaluation reports pin-aware HPWL, legality, boundary violations, fixed-port displacement, and HPWL change against the baseline.
+   Use `--graph` and `--placement` to select another prepared netlist. Evaluation reports pin-aware HPWL, legality, boundary violations, fixed-port displacement, and HPWL change against the baseline. The evaluator also provides `--verify-hierarchy DIR --verify-only` and `--summary-root DIR --start K --expected-calls N --seed S`; `scripts/evaluate_start.sh` calls these modes for graph checks and seed summaries.
 
 The hierarchy and placement-format round-trip have been checked locally. Pretrained model inference and placement-quality evaluation have not yet been run.
