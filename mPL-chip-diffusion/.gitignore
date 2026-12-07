@@ -1,0 +1,6 @@
+/checkpoints/**/*.ckpt
+/runs/
+/.venv/
+/initialize/data/
+__pycache__/
+*.pyc
