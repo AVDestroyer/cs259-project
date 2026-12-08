@@ -7,11 +7,13 @@ cd "$project_dir"
 
 usage() {
   cat <<'EOF'
-Usage: bash scripts/evaluate_start.sh --start 64|128|256 [--seed N ...] [--device cpu|cuda] [--output DIR]
+Usage: bash scripts/evaluate_start.sh --start 64|128|256 [--seed N ...] [--device cpu|cuda] [--guidance-final] [--output DIR]
 
 Uses one prepared 512-cluster graph and its saved hierarchy. For each seed, runs
 flat ChipDiffusion and the selected mPL schedule with equal denoiser-call budgets,
 then compares placements before and after the same final legalization.
+--guidance-final enables upstream opt guidance only for mPL's 512-level refinement.
+The flat baseline remains unguided.
 
 Environment options: PYTHON_BIN, GRAPH_DIR, GRAPH_INDEX, HIERARCHY_DIR,
 CHECKPOINT, CONFIG, TOTAL_DENOISER_CALLS, REFINE_STEPS, NOISE_T,
@@ -22,6 +24,7 @@ EOF
 start=""
 seeds=()
 device="${DEVICE:-cuda}"
+guidance_final=0
 output_dir=""
 while (($#)); do
   case "$1" in
@@ -34,6 +37,7 @@ while (($#)); do
         --output) output_dir="$2" ;;
       esac
       shift 2 ;;
+    --guidance-final) guidance_final=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -107,12 +111,17 @@ for seed in "${seeds[@]}"; do
       method_start="$start"
       full_steps="$mpl_full_steps"
     fi
+    guidance_args=()
+    if [[ "$method" == mpl && "$guidance_final" == 1 ]]; then
+      guidance_args+=(--guidance-final)
+    fi
     "$python_bin" mPL/vcycle/main.py \
       --hierarchy "$hierarchy_dir" --checkpoint "$checkpoint" --config "$config" \
       --start "$method_start" --full-steps "$full_steps" \
       --refine-steps "$refine_steps" --noise-t "$noise_t" \
       --interpolation "$interpolation" --legalizer "$legalizer" \
       --legalize-steps "$legalize_steps" --seed "$seed" --device "$device" \
+      "${guidance_args[@]}" \
       --output "$seed_dir/$method"
   done
   "$python_bin" mPL/evaluation/evaluate.py \

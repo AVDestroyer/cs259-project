@@ -28,6 +28,15 @@ bash scripts/evaluate_start.sh --start 256 --seed 91
 
 `--start` accepts `64`, `128`, or `256`; repeat `--seed` for paired trials, and use `--device cpu|cuda` or `--output DIR` as needed. The default is one seed and CUDA. Settings such as `TOTAL_DENOISER_CALLS` (1000), `REFINE_STEPS` (100), `NOISE_T` (0.2), `INTERPOLATION` (`parent`), and `LEGALIZER` (`scheduled`) can be set as environment variables. Results go to `mPL/vcycle/data/eval-start<start>/` by default. A single seed is a pipeline check; use several seeds for a performance claim.
 
+To test upstream `opt` guidance on only the final 256→512 refinement, run the same seed twice with separate output directories:
+
+```bash
+bash scripts/evaluate_start.sh --start 64 --seed 91 --device cpu --output mPL/vcycle/data/start64-unguided
+bash scripts/evaluate_start.sh --start 64 --seed 91 --device cpu --guidance-final --output mPL/vcycle/data/start64-guided
+```
+
+The guided run keeps the 64, 128, and 256 stages unguided; the flat baseline also stays unguided. Compare each run's `seed_91/prelegalization.json` and `seed_91/postlegalization.json`. Guidance adds 10 Adam steps per final reverse step by default, so its CPU runtime can be substantially longer. This option does not retrain the checkpoint.
+
 ## Run stages separately
 
 1. **Prepare and check the netlist.** `prepare_ibm.py` calls ChipDiffusion's parser and hMetis to create `initialize/data/processed/graph/raw.cluster512.v1/graph0.pickle` and `output0.pickle`. The graph adapter normalizes the graph, reconstructs multi-pin nets, and checks pin-aware HPWL. `output0.pickle` supplies benchmark reference coordinates for checking and fixed ports; movable model input is zeroed.
@@ -54,7 +63,7 @@ bash scripts/evaluate_start.sh --start 256 --seed 91
    .venv/bin/python mPL/vcycle/main.py --start 256 --output mPL/vcycle/data/mpl256
    ```
 
-   Other options: `--interpolation parent|weighted`, `--refine diffusion|none`, `--full-steps` (default 1000), `--legalizer scheduled|none`, `--legalize-steps` (default 5000), `--seed`, `--device`, `--checkpoint`, `--config`, `--hierarchy`, and `--output`. `--refine none` is the interpolation-only control.
+   Other options: `--interpolation parent|weighted`, `--refine diffusion|none`, `--guidance-final`, `--full-steps` (default 1000), `--legalizer scheduled|none`, `--legalize-steps` (default 5000), `--seed`, `--device`, `--checkpoint`, `--config`, `--hierarchy`, and `--output`. `--refine none` is the interpolation-only control.
 
 4. **Compare on the original 512-level graph.** Every `sample0.pkl` must use that graph's vertex order. The file matches ChipDiffusion's output: a NumPy `[V, 2]` array of physical lower-left coordinates. `prelegalization.pkl`, normalized stage tensors, and `metrics.json` are also saved with each run.
 

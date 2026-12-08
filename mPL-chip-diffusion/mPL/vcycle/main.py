@@ -27,6 +27,7 @@ LEVELS = (64, 128, 256, 512)
 DEFAULT_HIERARCHY = PROJECT / "mPL/hierarchy/data"
 DEFAULT_CHECKPOINT = PROJECT / "checkpoints/large-v2/large-v2.ckpt"
 DEFAULT_CONFIG = PROJECT / "checkpoints/large-v2/config.yaml"
+OPT_GUIDANCE_CONFIG = UPSTREAM / "diffusion/configs/guidance/opt.yaml"
 DEFAULT_OUTPUT = PROJECT / "mPL/vcycle/data"
 
 
@@ -122,13 +123,17 @@ def expand_weighted(coarse_x: Tensor, parent: Tensor, fine_cond: Data, fine_inpu
     return fine_x
 
 
-def load_model(config_path: Path, checkpoint_path: Path, device: torch.device, vertices: int):
+def load_model(config_path: Path, checkpoint_path: Path, device: torch.device, vertices: int,
+               guidance_final: bool = False):
     from omegaconf import OmegaConf, open_dict
 
     models = upstream_module("models")
     config = OmegaConf.load(config_path)
     if config.family != "continuous_diffusion":
         raise ValueError("the supplied checkpoint must use continuous_diffusion")
+    if guidance_final:
+        guidance_config = OmegaConf.load(OPT_GUIDANCE_CONFIG)
+        config.model = OmegaConf.merge(config.model, guidance_config.model)
     with open_dict(config.model):
         config.model.input_shape = (vertices, 2)
         config.model.device = str(device)
@@ -212,6 +217,8 @@ def write_placement(directory: Path, normalized_x: Tensor, cond: Data, filename:
 
 def run(args: argparse.Namespace) -> dict:
     levels, parents = load_hierarchy(args.hierarchy)
+    if args.guidance_final and (args.start == 512 or args.refine != "diffusion"):
+        raise ValueError("--guidance-final requires a start below 512 and --refine diffusion")
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is unavailable")
     device = torch.device(args.device)
@@ -225,10 +232,15 @@ def run(args: argparse.Namespace) -> dict:
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     start = args.start
-    model = load_model(args.config, args.checkpoint, device, levels[start][0].num_nodes)
+    model = load_model(args.config, args.checkpoint, device, levels[start][0].num_nodes,
+                       guidance_final=args.guidance_final)
+    if args.guidance_final and not model.is_guided_sampling:
+        raise ValueError("opt guidance configuration did not enable guided sampling")
+    model.is_guided_sampling = False
     stats = {"start": start, "refine": args.refine, "interpolation": args.interpolation,
              "seed": args.seed, "full_steps": args.full_steps, "refine_steps": args.refine_steps,
              "noise_t": args.noise_t, "legalizer": args.legalizer, "device": str(device),
+             "guidance_final": args.guidance_final,
              "checkpoint": str(args.checkpoint.resolve()), "config": str(args.config.resolve()),
              "hierarchy": str(args.hierarchy.resolve()), "stages": [], "denoiser_calls": 0}
     t0 = time.monotonic()
@@ -251,6 +263,7 @@ def run(args: argparse.Namespace) -> dict:
         stats["stages"].append({"level": fine, "kind": "expanded", **stage_metrics(x, cond_cpu)})
         torch.save(x.detach().cpu(), output / f"normalized_{fine}_expanded.pt")
         if args.refine == "diffusion":
+            model.is_guided_sampling = args.guidance_final and fine == 512
             x = partial_reverse(model, x, cond, fixed_input, args.noise_t, args.refine_steps)
             stats["denoiser_calls"] += args.refine_steps
             stats["stages"].append({"level": fine, "kind": "refined", **stage_metrics(x, cond_cpu)})
@@ -290,6 +303,8 @@ def main() -> None:
     parser.add_argument("--start", type=int, choices=LEVELS, default=256,
                         help="512 gives the flat ChipDiffusion baseline")
     parser.add_argument("--refine", choices=("diffusion", "none"), default="diffusion")
+    parser.add_argument("--guidance-final", action="store_true",
+                        help="use upstream opt guidance only during the 512-level refinement")
     parser.add_argument("--interpolation", choices=("parent", "weighted"), default="parent")
     parser.add_argument("--noise-t", type=float, default=0.2)
     parser.add_argument("--full-steps", type=int, default=1000)
