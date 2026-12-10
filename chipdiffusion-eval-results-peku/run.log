@@ -1,0 +1,7 @@
+==== START 2026-12-10T19:16:00+00:00 ====
+==== IBM macros-only PEKU ckpt (skip ibm05) 2026-12-10T19:16:00+00:00 ====
+IBM_WALL_SECONDS=3144
+==== ISPD macros-only PEKU ckpt (skip bigblue2+bigblue4) 2026-12-10T20:08:24+00:00 ====
+ISPD_WALL_SECONDS=1329
+TOTAL_WALL_SECONDS=4473
+==== DONE 2026-12-10T20:30:33+00:00 ====
