@@ -1,0 +1,18 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm09/data/processed/graph/raw.cluster512.v1/graph8.pickle",
+  "baseline": "flat",
+  "results": {
+    "flat": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-flat512/ibm09/placements/flat/sample0.pkl",
+      "hpwl_normalized": 7125.9814453125,
+      "hpwl_physical": 169115.90625,
+      "legality": 0.999999678623067,
+      "macro_legality": 0.9999993543663557,
+      "boundary_violations": 80,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.0
+    }
+  }
+}

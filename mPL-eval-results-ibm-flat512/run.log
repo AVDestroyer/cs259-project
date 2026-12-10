@@ -1,0 +1,42 @@
+==== START 2026-12-10T10:32:16+00:00 ====
+cluster_root=/home/ubuntu/work/cs259-project/mPL-eval-results-ibm
+checkpoint=/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/large-v2.ckpt
+total_calls=1000 seed=91 legalizer=scheduled
+==== ibm01 2026-12-10T10:32:16+00:00 ====
+ibm01 flat512_seconds=35 rc=0
+==== ibm02 2026-12-10T10:32:57+00:00 ====
+ibm02 flat512_seconds=45 rc=0
+==== ibm03 2026-12-10T10:33:49+00:00 ====
+ibm03 flat512_seconds=42 rc=0
+==== ibm04 2026-12-10T10:34:38+00:00 ====
+ibm04 flat512_seconds=44 rc=0
+==== ibm05 2026-12-10T10:35:29+00:00 ====
+ibm05 flat512_seconds=59 rc=0
+==== ibm06 2026-12-10T10:36:36+00:00 ====
+ibm06 flat512_seconds=51 rc=0
+==== ibm07 2026-12-10T10:37:34+00:00 ====
+ibm07 flat512_seconds=57 rc=0
+==== ibm08 2026-12-10T10:38:39+00:00 ====
+ibm08 flat512_seconds=70 rc=0
+==== ibm09 2026-12-10T10:39:58+00:00 ====
+ibm09 flat512_seconds=64 rc=0
+==== ibm10 2026-12-10T10:41:11+00:00 ====
+ibm10 flat512_seconds=82 rc=0
+==== ibm11 2026-12-10T10:42:44+00:00 ====
+ibm11 flat512_seconds=66 rc=0
+==== ibm12 2026-12-10T10:44:00+00:00 ====
+ibm12 flat512_seconds=94 rc=0
+==== ibm13 2026-12-10T10:45:47+00:00 ====
+ibm13 flat512_seconds=82 rc=0
+==== ibm14 2026-12-10T10:47:20+00:00 ====
+ibm14 flat512_seconds=107 rc=0
+==== ibm15 2026-12-10T10:49:21+00:00 ====
+ibm15 flat512_seconds=131 rc=0
+==== ibm16 2026-12-10T10:51:48+00:00 ====
+ibm16 flat512_seconds=144 rc=0
+==== ibm17 2026-12-10T10:54:30+00:00 ====
+ibm17 flat512_seconds=188 rc=0
+==== ibm18 2026-12-10T10:58:00+00:00 ====
+ibm18 flat512_seconds=154 rc=0
+TOTAL_WALL_SECONDS=1716
+==== DONE 2026-12-10T11:00:52+00:00 ====

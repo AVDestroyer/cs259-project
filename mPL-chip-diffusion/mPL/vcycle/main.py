@@ -43,10 +43,20 @@ def upstream_module(name: str):
     return module
 
 
-def load_hierarchy(directory: Path) -> tuple[dict[int, tuple[Data, Tensor]], dict[tuple[int, int], Tensor]]:
-    """Read normalized levels and check the adjacent parent maps before inference."""
+def load_hierarchy(
+    directory: Path,
+    start: int = LEVELS[0],
+) -> tuple[dict[int, tuple[Data, Tensor]], dict[tuple[int, int], Tensor]]:
+    """Read normalized levels and check the adjacent parent maps before inference.
+
+    Only levels at or above ``start`` are required. Flat ChipDiffusion (start=512)
+    therefore needs only ``level_512.pt``.
+    """
+    if start not in LEVELS:
+        raise ValueError(f"start must be one of {LEVELS}")
+    needed = [count for count in LEVELS if count >= start]
     levels = {}
-    for count in LEVELS:
+    for count in needed:
         payload = torch.load(directory / f"level_{count}.pt", map_location="cpu", weights_only=False)
         cond, model_input = payload["condition"], payload["model_input"]
         validate_condition(cond)
@@ -60,6 +70,8 @@ def load_hierarchy(directory: Path) -> tuple[dict[int, tuple[Data, Tensor]], dic
     parents = {}
     finest = levels[512][0]
     for coarse, fine in zip(LEVELS, LEVELS[1:]):
+        if coarse < start:
+            continue
         fine_cond, _ = levels[fine]
         coarse_cond, _ = levels[coarse]
         parent = torch.load(directory / f"parent_{fine}_to_{coarse}.pt", map_location="cpu", weights_only=True).long()
@@ -73,7 +85,7 @@ def load_hierarchy(directory: Path) -> tuple[dict[int, tuple[Data, Tensor]], dic
         if not torch.equal(parent[fine_cond.cluster_map.long()], coarse_cond.cluster_map.long()):
             raise ValueError("parent map does not compose with the original cluster map")
         parents[(fine, coarse)] = parent
-    for count in LEVELS:
+    for count in needed:
         cond, model_input = levels[count]
         if not torch.equal(cond.x[cond.is_macros], finest.x[finest.is_macros]):
             raise ValueError("macro geometry changed across hierarchy")
@@ -216,7 +228,7 @@ def write_placement(directory: Path, normalized_x: Tensor, cond: Data, filename:
 
 
 def run(args: argparse.Namespace) -> dict:
-    levels, parents = load_hierarchy(args.hierarchy)
+    levels, parents = load_hierarchy(args.hierarchy, start=args.start)
     if args.guidance_final and (args.start == 512 or args.refine != "diffusion"):
         raise ValueError("--guidance-final requires a start below 512 and --refine diffusion")
     if args.device == "cuda" and not torch.cuda.is_available():

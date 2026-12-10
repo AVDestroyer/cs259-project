@@ -1,0 +1,16 @@
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm14/data/processed/graph/raw.cluster512.v1/graph13.pickle",
+  "baseline": "flat",
+  "results": {
+    "flat": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-flat512/ibm14/placements/flat/sample0.pkl",
+      "hpwl_normalized": 16019.8984375,
+      "hpwl_physical": 485272.4375,
+      "legality": 0.9999904184395216,
+      "macro_legality": 0.9999869962848387,
+      "boundary_violations": 82,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.0
+    }
+  }
+}
