@@ -1,0 +1,20 @@
+==== Clustering into 512 clusters, output dir: raw.cluster512.v1 ====
+Starting clustering on ibm18.  LEF: /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/raw/ibm18/ibm18.lef  DEF: /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/raw/ibm18/ibm18.def
+/home/ubuntu/work/cs259-project/chipdiffusion/parsing/utils.py:479: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  x = (torch.tensor(x, dtype=torch.float32) - chip_offset)/scale
+pickling to /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/graph/raw.cluster512.v1/graph17.pickle and /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/graph/raw.cluster512.v1/output17.pickle
+Writing DEF output to /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/lefdef/raw.cluster512.v1/ibm18/ibm18.def
+Writing LEF output to /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/lefdef/raw.cluster512.v1/ibm18/ibm18.lef
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/graph/raw.cluster512.v1/graph17.pickle",
+  "placement": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/data/processed/graph/raw.cluster512.v1/output17.pickle",
+  "vertices": 797,
+  "standard_cell_clusters": 512,
+  "macros": 285,
+  "ports": 0,
+  "nets": 45436,
+  "reference_hpwl": 14120.314757435583,
+  "random_hpwl": 72929.14237906039
+}

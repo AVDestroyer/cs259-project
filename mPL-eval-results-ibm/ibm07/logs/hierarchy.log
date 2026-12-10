@@ -1,0 +1,51 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{"level": 512, "standard_clusters": 512, "macros": 291, "ports": 0, "vertices": 803, "forward_edges": 59243, "nets": 17824, "multi_pin_nets": 9940, "net_degree": {"min": 2, "median": 3.0, "max": 21}, "total_area": 3.0933016596444167, "width": {"min": 0.030635694041848183, "median": 0.049594759941101074, "max": 0.3788613975048065}, "height": {"min": 0.030674541369080544, "median": 0.05051402375102043, "max": 0.5140808820724487}}
+{"level": 256, "standard_clusters": 256, "macros": 291, "ports": 0, "vertices": 547, "forward_edges": 20419, "nets": 15056, "multi_pin_nets": 3751, "net_degree": {"min": 2, "median": 2.0, "max": 7}, "total_area": 3.093301658609711, "width": {"min": 0.030635694041848183, "median": 0.049017105251550674, "max": 0.3788613975048065}, "height": {"min": 0.030721966177225113, "median": 0.051498159766197205, "max": 0.5140808820724487}}
+{"level": 128, "standard_clusters": 128, "macros": 291, "ports": 0, "vertices": 419, "forward_edges": 15470, "nets": 12427, "multi_pin_nets": 2313, "net_degree": {"min": 2, "median": 2.0, "max": 7}, "total_area": 3.093301661536027, "width": {"min": 0.030635694041848183, "median": 0.049017105251550674, "max": 0.3788613975048065}, "height": {"min": 0.030721966177225113, "median": 0.04915514215826988, "max": 0.5140808820724487}}
+Traceback (most recent call last):
+  File "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/mPL/hierarchy/build_hierarchy.py", line 273, in <module>
+    main()
+  File "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/mPL/hierarchy/build_hierarchy.py", line 269, in main
+    build(prepared, args.hmetis, args.output, nruns=args.nruns)
+  File "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/mPL/hierarchy/build_hierarchy.py", line 243, in build
+    parts, partition_info = partition_standards(fine, nets, target, binary, output / "hmetis", nruns=nruns)
+  File "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/mPL/hierarchy/build_hierarchy.py", line 91, in partition_standards
+    raise RuntimeError(
+RuntimeError: hMetis failed with exit 32:  *******************************************************************************
+ HMETIS 1.5.3  Copyright 1998, Regents of the University of Minnesota
+
+HyperGraph Information -----------------------------------------------------
+ Name: /home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm07/hierarchy/hmetis/standards-128-to-64.hgr, #Vtxs:   128, #Hedges: 10167, #Parts: 64, UBfactor: 0.05
+ Options: HFC, FM, Reconst-True, Always V-cycle, No Fixed Vertices
+
+Recursive Partitioning... --------------------------------------------------
+
+ --------------------------------------------------------------------------
+  Summary for the 64-way partition:
+                Hyperedge Cut:      6118		(minimize)
+      Sum of External Degrees:     13317		(minimize)
+                  Scaled Cost:      -nan		(minimize)
+                   Absorption:   4684.08		(maximize)
+
+      Partition Sizes & External Degrees:
+	     0[   0]      3[ 212]      0[   0]      5[ 725]      0[   0] 
+	     0[   0]      0[   0]      0[   0]      2[ 124]      0[   0] 
+	     5[ 712]      4[ 251]      5[ 573]      3[ 245]      0[   0] 
+	     5[ 895]      5[ 590]      5[ 678]      0[   0]      5[ 757] 
+	     0[   0]      5[ 270]      0[   0]      3[ 270]      5[ 700] 
+	     0[   0]      0[   0]      0[   0]      5[1592]      5[ 993] 
+	     5[ 576]      0[   0]      2[ 100]      1[  83]      5[ 262] 
+	     0[   0]      0[   0]      5[ 608]      5[ 471]      0[   0] 
+	     0[   0]      5[ 261]      0[   0]      4[ 393]      0[   0] 
+	     0[   0]      0[   0]      0[   0]      4[ 182]      0[   0] 
+	     5[ 142]      0[   0]      0[   0]      0[   0]      0[   0] 
+	     5[ 328]      0[   0]      2[ 131]      0[   0]      5[  90] 
+	     5[ 103]      0[   0]      0[   0]      0[   0] 
+
+Timing Information ---------------------------------------------------------
+  Partitioning Time:		   1.344sec
+           I/O Time:		   0.003sec
+*******************************************************************************
+
+The legacy 32-bit executable may require running outside the filesystem sandbox.

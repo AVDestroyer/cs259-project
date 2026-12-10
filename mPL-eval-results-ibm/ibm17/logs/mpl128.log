@@ -1,0 +1,70 @@
+ENCODER USED IN ATTGNN True
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "start": 128,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 800,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/large-v2/large-v2.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm17/hierarchy",
+  "stages": [
+    {
+      "level": 128,
+      "kind": "fresh",
+      "normalized_hpwl": 17490.984028073493,
+      "legality": 0.8530295620810703,
+      "boundary_violations": 3,
+      "vertices": 888
+    },
+    {
+      "level": 256,
+      "kind": "expanded",
+      "normalized_hpwl": 17490.984028073493,
+      "legality": 0.607207366005309,
+      "boundary_violations": 1,
+      "vertices": 1016
+    },
+    {
+      "level": 256,
+      "kind": "refined",
+      "normalized_hpwl": 19475.77256746427,
+      "legality": 0.8811837431939571,
+      "boundary_violations": 2,
+      "vertices": 1016
+    },
+    {
+      "level": 512,
+      "kind": "expanded",
+      "normalized_hpwl": 19475.77256746427,
+      "legality": 0.5833192013055131,
+      "boundary_violations": 0,
+      "vertices": 1272
+    },
+    {
+      "level": 512,
+      "kind": "refined",
+      "normalized_hpwl": 22023.40580970375,
+      "legality": 0.8695893291046488,
+      "boundary_violations": 2,
+      "vertices": 1272
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 23518.846656256937,
+    "legality": 0.9999503655608262,
+    "boundary_violations": 85,
+    "vertices": 1272
+  },
+  "elapsed_seconds": 111.34594738600208
+}

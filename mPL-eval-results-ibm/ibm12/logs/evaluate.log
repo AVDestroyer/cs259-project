@@ -1,0 +1,38 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm12/data/processed/graph/raw.cluster512.v1/graph11.pickle",
+  "baseline": "mpl256",
+  "results": {
+    "mpl256": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm12/placements/mpl256/sample0.pkl",
+      "hpwl_normalized": 16414.6328125,
+      "hpwl_physical": 563381.3125,
+      "legality": 0.9993823174595187,
+      "macro_legality": 0.9994409868629447,
+      "boundary_violations": 101,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.0
+    },
+    "mpl128": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm12/placements/mpl128/sample0.pkl",
+      "hpwl_normalized": 15572.92578125,
+      "hpwl_physical": 534500.3125,
+      "legality": 0.9998133254416081,
+      "macro_legality": 0.9998297797596787,
+      "boundary_violations": 110,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": -5.126368120348335
+    },
+    "mpl64": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm12/placements/mpl64/sample0.pkl",
+      "hpwl_normalized": 16381.09375,
+      "hpwl_physical": 562230.6875,
+      "legality": 0.9992376924603549,
+      "macro_legality": 0.9993280000947313,
+      "boundary_violations": 97,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": -0.204235563812738
+    }
+  }
+}

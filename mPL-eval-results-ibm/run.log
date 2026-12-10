@@ -1,0 +1,108 @@
+==== START 2026-12-10T07:01:19+00:00 ====
+==== ibm01 2026-12-10T07:01:19+00:00 ====
+ibm01 cluster_seconds=45 rc=0
+ibm01 hierarchy_seconds=11 rc=0
+ibm01 mpl256_seconds=36 rc=0
+ibm01 mpl128_seconds=38 rc=0
+ibm01 mpl64_seconds=39 rc=0
+==== ibm02 2026-12-10T07:04:14+00:00 ====
+ibm02 cluster_seconds=74 rc=0
+ibm02 hierarchy_seconds=17 rc=0
+ibm02 mpl256_seconds=42 rc=0
+ibm02 mpl128_seconds=43 rc=0
+ibm02 mpl64_seconds=44 rc=0
+==== ibm03 2026-12-10T07:08:03+00:00 ====
+ibm03 cluster_seconds=81 rc=0
+ibm03 hierarchy_seconds=14 rc=0
+ibm03 mpl256_seconds=40 rc=0
+ibm03 mpl128_seconds=41 rc=0
+ibm03 mpl64_seconds=43 rc=0
+==== ibm04 2026-12-10T07:11:50+00:00 ====
+ibm04 cluster_seconds=95 rc=0
+ibm04 hierarchy_seconds=15 rc=0
+ibm04 mpl256_seconds=41 rc=0
+ibm04 mpl128_seconds=42 rc=0
+ibm04 mpl64_seconds=44 rc=0
+==== ibm05 2026-12-10T07:15:56+00:00 ====
+ibm05 cluster_seconds=120 rc=0
+ibm05 hierarchy_seconds=17 rc=0
+ibm05 mpl256_seconds=48 rc=0
+ibm05 mpl128_seconds=49 rc=0
+ibm05 mpl64_seconds=50 rc=0
+==== ibm06 2026-12-10T07:20:51+00:00 ====
+ibm06 cluster_seconds=120 rc=0
+ibm06 hierarchy_seconds=18 rc=0
+ibm06 mpl256_seconds=45 rc=0
+ibm06 mpl128_seconds=45 rc=0
+ibm06 mpl64_seconds=47 rc=0
+==== ibm07 2026-12-10T07:25:35+00:00 ====
+ibm07 cluster_seconds=168 rc=0
+ibm07 hierarchy_seconds=17 rc=1
+==== ibm08 2026-12-10T07:28:40+00:00 ====
+ibm08 cluster_seconds=203 rc=0
+ibm08 hierarchy_seconds=21 rc=0
+ibm08 mpl256_seconds=52 rc=0
+ibm08 mpl128_seconds=54 rc=0
+ibm08 mpl64_seconds=55 rc=0
+==== ibm09 2026-12-10T07:35:18+00:00 ====
+ibm09 cluster_seconds=191 rc=0
+ibm09 hierarchy_seconds=17 rc=0
+ibm09 mpl256_seconds=49 rc=0
+ibm09 mpl128_seconds=49 rc=0
+ibm09 mpl64_seconds=53 rc=0
+==== ibm10 2026-12-10T07:41:28+00:00 ====
+ibm10 cluster_seconds=282 rc=0
+ibm10 hierarchy_seconds=22 rc=0
+ibm10 mpl256_seconds=62 rc=0
+ibm10 mpl128_seconds=64 rc=0
+ibm10 mpl64_seconds=65 rc=0
+==== ibm11 2026-12-10T07:49:58+00:00 ====
+ibm11 cluster_seconds=254 rc=0
+ibm11 hierarchy_seconds=18 rc=0
+ibm11 mpl256_seconds=52 rc=0
+ibm11 mpl128_seconds=53 rc=0
+ibm11 mpl64_seconds=55 rc=0
+==== ibm12 2026-12-10T07:57:23+00:00 ====
+ibm12 cluster_seconds=325 rc=0
+ibm12 hierarchy_seconds=24 rc=0
+ibm12 mpl256_seconds=67 rc=0
+ibm12 mpl128_seconds=70 rc=0
+ibm12 mpl64_seconds=70 rc=0
+==== ibm13 2026-12-10T08:06:56+00:00 ====
+ibm13 cluster_seconds=346 rc=0
+ibm13 hierarchy_seconds=22 rc=0
+ibm13 mpl256_seconds=61 rc=0
+ibm13 mpl128_seconds=62 rc=0
+ibm13 mpl64_seconds=63 rc=0
+==== ibm14 2026-12-10T08:16:25+00:00 ====
+ibm14 cluster_seconds=644 rc=0
+ibm14 hierarchy_seconds=27 rc=0
+ibm14 mpl256_seconds=77 rc=0
+ibm14 mpl128_seconds=78 rc=0
+ibm14 mpl64_seconds=80 rc=0
+==== ibm15 2026-12-10T08:31:51+00:00 ====
+ibm15 cluster_seconds=817 rc=0
+ibm15 hierarchy_seconds=30 rc=0
+ibm15 mpl256_seconds=87 rc=0
+ibm15 mpl128_seconds=84 rc=0
+ibm15 mpl64_seconds=85 rc=0
+==== ibm16 2026-12-10T08:50:37+00:00 ====
+ibm16 cluster_seconds=979 rc=0
+ibm16 hierarchy_seconds=33 rc=0
+ibm16 mpl256_seconds=94 rc=0
+ibm16 mpl128_seconds=93 rc=0
+ibm16 mpl64_seconds=94 rc=0
+==== ibm17 2026-12-10T09:12:35+00:00 ====
+ibm17 cluster_seconds=1209 rc=0
+ibm17 hierarchy_seconds=39 rc=0
+ibm17 mpl256_seconds=117 rc=0
+ibm17 mpl128_seconds=114 rc=0
+ibm17 mpl64_seconds=117 rc=0
+==== ibm18 2026-12-10T09:39:44+00:00 ====
+ibm18 cluster_seconds=1025 rc=0
+ibm18 hierarchy_seconds=31 rc=0
+ibm18 mpl256_seconds=91 rc=0
+ibm18 mpl128_seconds=93 rc=0
+ibm18 mpl64_seconds=92 rc=0
+TOTAL_WALL_SECONDS=10863
+==== DONE 2026-12-10T10:02:22+00:00 ====

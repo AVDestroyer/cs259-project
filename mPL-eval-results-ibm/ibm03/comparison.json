@@ -1,0 +1,36 @@
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm03/data/processed/graph/raw.cluster512.v1/graph2.pickle",
+  "baseline": "mpl256",
+  "results": {
+    "mpl256": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm03/placements/mpl256/sample0.pkl",
+      "hpwl_normalized": 5337.0791015625,
+      "hpwl_physical": 95370.0078125,
+      "legality": 0.9999996756897349,
+      "macro_legality": 0.9999994807347397,
+      "boundary_violations": 75,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.0
+    },
+    "mpl128": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm03/placements/mpl128/sample0.pkl",
+      "hpwl_normalized": 5354.78369140625,
+      "hpwl_physical": 95695.1875,
+      "legality": 0.9999996756897349,
+      "macro_legality": 0.9999994807347397,
+      "boundary_violations": 69,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.3409664054335737
+    },
+    "mpl64": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm03/placements/mpl64/sample0.pkl",
+      "hpwl_normalized": 5360.419921875,
+      "hpwl_physical": 95787.890625,
+      "legality": 0.9998845455456471,
+      "macro_legality": 0.999911205640467,
+      "boundary_violations": 61,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.43817005165980305
+    }
+  }
+}
