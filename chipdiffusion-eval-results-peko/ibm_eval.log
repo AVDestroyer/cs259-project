@@ -1,0 +1,183 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/utils.py:603: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  x = (torch.tensor(x, dtype=torch.float32) - chip_offset)/scale
+
+ENCODER USED IN ATTGNN True
+saving checkpoints to: logs/diffusion_debug/ibm.cluster512.eval_macros.eval_macro_only_peko.300
+family: continuous_diffusion
+task: ibm.cluster512.eval_macros
+num_classes: 10
+method: eval_macro_only_peko
+seed: 300
+log_dir: logs/diffusion_debug
+from_checkpoint: peko.61.finetune_large.61/best.ckpt
+param_sweep: false
+logger:
+  filter: .*
+  wandb: false
+  wandb_entity: <your name here>
+  wandb_project: <your project here>
+implementation: custom
+model:
+  mask_key: is_ports
+  use_mask_as_input: true
+  max_diffusion_steps: 1000
+  noise_schedule: cosine
+  t_encoding_type: sinusoid
+  t_encoding_dim: 32
+  beta_1: 0.0001
+  beta_T: 0.02
+  backbone: att_gnn
+  backbone_params:
+    edge_features: 4
+    cond_node_features: 2
+    hidden_size: 256
+    hidden_node_features:
+    - 256
+    - 256
+    - 256
+    attention_node_features:
+    - 256
+    - 256
+    - 256
+    layers_per_block: 2
+    input_encoding_dim: 32
+    dropout: 0.0
+    num_heads: 4
+    mlp_num_layers: 2
+    mlp_size_factor: 4
+    ff_num_layers: 2
+    ff_size_factor: 1
+    att_implementation: flash
+    dir_att_input: true
+    conv_params:
+      layer_type: gat
+      heads: 4
+      concat: true
+    in_node_features: 2
+    out_node_features: 2
+    t_encoding_dim: 32
+    device: cuda
+    mask_key: is_ports
+  guidance_mode: opt
+  guidance_step: 1000
+  forward_guidance_weight: 0.0
+  grad_descent_rate: 0.008
+  grad_descent_steps: 20
+  hpwl_guidance_weight: 0.0016
+  alpha_init: 0.0
+  alpha_lr: 0.0005
+  alpha_critical_factor: 0.5
+  legality_potential_target: 0.0001
+  use_adam: true
+  legality_softmax_factor_min: 10.0
+  legality_softmax_factor_max: 20.0
+  legality_softmax_critical_factor: 0.1
+  num_classes: 10
+  input_shape:
+  - 758
+  - 2
+  device: cuda
+cluster:
+  is_cluster: false
+  num_clusters: 512
+  verbose: false
+  cached_clusters: false
+legalization:
+  mode: opt
+  softmax_min: 5.0
+  softmax_max: 50.0
+  step_size: 0.002
+  grad_descent_steps: 20000
+  save_videos: false
+  save_timeseries: false
+  softmax_critical_factor: 0.1
+  hpwl_weight: 0.00012
+  alpha_init: 1.0
+  alpha_lr: 0.008
+  legality_potential_target: 0
+  use_adam: true
+val_batch_size: 64
+sc_halo: 1.0
+macros_only: true
+cached_macros: false
+eval_samples: 0
+eval_policy_algorithm: open_loop
+eval_policy:
+  num_iterations: 5
+  num_clusters: 512
+  sc_placement_algorithm: sgd
+  verbose: false
+  save_plots: false
+  save_videos: false
+  sc_placement_params:
+    lr: 0.02
+    grad_descent_steps: 128
+    legality_guidance_weight: 0.0
+    hpwl_guidance_weight: 1.0
+    softmax_min: 5.0
+    softmax_max: 50.0
+edge_dropout: 0
+scatter_plots:
+- - lambda_2
+  - legality_2
+- - lambda_2
+  - hpwl_ratio
+- - hpwl_ratio
+  - legality_2
+- - original_hpwl_normalized
+  - hpwl_normalized
+show_intermediate_every: 200
+num_output_samples: 17
+train_data_limit: none
+val_data_limit: none
+num_params: 6285058
+train_dataset: 0
+val_dataset: 17
+
+loading checkpoint from logs/diffusion_debug/peko.61.finetune_large.61/best.ckpt
+successfully loaded step
+successfully loaded state dict for model
+successfully loaded optim
+successfully loaded grad_scaler
+model has 6285058 params
+==== Start Eval on Device: cuda ====
+generating output samples
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/torch_geometric/warnings.py:17: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+
+Finished sample 1 of 17 	 {'idx': 0, 'hpwl_normalized': 103.57366943359375, 'hpwl_rescaled': 1225.0673828125, 'macro_hpwl_normalized': 103.57366943359375, 'macro_hpwl_rescaled': 1225.0673828125, 'legality_2': 0.9999517746019086, 'macro_legality': 0.9999517746019086, 'original_hpwl_normalized': 197.59808349609375, 'hpwl_ratio': 0.5241633299325055, 'model_time': 88.61561059951782, 'generation_time': 180.70560908317566, 'eval_time': 0.05071139335632324, 'model_vertices': 246, 'model_edges': 2040}
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/torch_geometric/warnings.py:17: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+
+Finished sample 2 of 17 	 {'idx': 1, 'hpwl_normalized': 158.09173583984375, 'hpwl_rescaled': 2622.2783203125, 'macro_hpwl_normalized': 158.09173583984375, 'macro_hpwl_rescaled': 2622.2783203125, 'legality_2': 0.9990095270703401, 'macro_legality': 0.9990095270703401, 'original_hpwl_normalized': 318.30426025390625, 'hpwl_ratio': 0.4966686142175304, 'model_time': 89.73691749572754, 'generation_time': 181.88319087028503, 'eval_time': 0.0572965145111084, 'model_vertices': 271, 'model_edges': 1728}
+Finished sample 3 of 17 	 {'idx': 2, 'hpwl_normalized': 47.60074234008789, 'hpwl_rescaled': 850.7113037109375, 'macro_hpwl_normalized': 47.600738525390625, 'macro_hpwl_rescaled': 850.7113037109375, 'legality_2': 0.9996313216650967, 'macro_legality': 0.9996313216650967, 'original_hpwl_normalized': 190.18113708496094, 'hpwl_ratio': 0.2502916065688622, 'model_time': 89.4421763420105, 'generation_time': 179.90787982940674, 'eval_time': 0.061170101165771484, 'model_vertices': 290, 'model_edges': 1246}
+Finished sample 4 of 17 	 {'idx': 3, 'hpwl_normalized': 140.02748107910156, 'hpwl_rescaled': 2432.57958984375, 'macro_hpwl_normalized': 140.02748107910156, 'macro_hpwl_rescaled': 2432.57958984375, 'legality_2': 0.9988067667275345, 'macro_legality': 0.9988067667275345, 'original_hpwl_normalized': 552.4074096679688, 'hpwl_ratio': 0.2534858849255241, 'model_time': 90.1784439086914, 'generation_time': 183.83959650993347, 'eval_time': 0.06220197677612305, 'model_vertices': 295, 'model_edges': 1854}
+Finished sample 5 of 17 	 {'idx': 5, 'hpwl_normalized': 22.977920532226562, 'hpwl_rescaled': 382.6824035644531, 'macro_hpwl_normalized': 22.977922439575195, 'macro_hpwl_rescaled': 382.6824035644531, 'legality_2': 0.9995398164767479, 'macro_legality': 0.9995398164767479, 'original_hpwl_normalized': 61.62477493286133, 'hpwl_ratio': 0.3728682264115437, 'model_time': 87.3495020866394, 'generation_time': 178.59143161773682, 'eval_time': 0.03761029243469238, 'model_vertices': 178, 'model_edges': 184}
+Finished sample 6 of 17 	 {'idx': 6, 'hpwl_normalized': 36.849403381347656, 'hpwl_rescaled': 720.8173828125, 'macro_hpwl_normalized': 36.84941101074219, 'macro_hpwl_rescaled': 720.8173828125, 'legality_2': 0.9997819503854369, 'macro_legality': 0.9997819503854369, 'original_hpwl_normalized': 94.53277587890625, 'hpwl_ratio': 0.3898055784223524, 'model_time': 88.32907366752625, 'generation_time': 178.57847714424133, 'eval_time': 0.06061744689941406, 'model_vertices': 291, 'model_edges': 1138}
+Finished sample 7 of 17 	 {'idx': 7, 'hpwl_normalized': 514.3685913085938, 'hpwl_rescaled': 10717.78125, 'macro_hpwl_normalized': 514.3685913085938, 'macro_hpwl_rescaled': 10717.78125, 'legality_2': 0.9952938184465028, 'macro_legality': 0.9952938184465028, 'original_hpwl_normalized': 1240.5802001953125, 'hpwl_ratio': 0.41461937827769085, 'model_time': 90.7028751373291, 'generation_time': 184.89522409439087, 'eval_time': 0.06390094757080078, 'model_vertices': 301, 'model_edges': 3972}
+Finished sample 8 of 17 	 {'idx': 8, 'hpwl_normalized': 20.952327728271484, 'hpwl_rescaled': 497.38543701171875, 'macro_hpwl_normalized': 20.952327728271484, 'macro_hpwl_rescaled': 497.38543701171875, 'legality_2': 0.9999483493084618, 'macro_legality': 0.9999483493084618, 'original_hpwl_normalized': 69.48194885253906, 'hpwl_ratio': 0.30155066278780446, 'model_time': 89.25434136390686, 'generation_time': 180.99693536758423, 'eval_time': 0.05252408981323242, 'model_vertices': 253, 'model_edges': 904}
+Finished sample 9 of 17 	 {'idx': 9, 'hpwl_normalized': 140.740478515625, 'hpwl_rescaled': 5470.65087890625, 'macro_hpwl_normalized': 140.740478515625, 'macro_hpwl_rescaled': 5470.6513671875, 'legality_2': 0.9992332546698373, 'macro_legality': 0.9992332546698373, 'original_hpwl_normalized': 375.3092041015625, 'hpwl_ratio': 0.3749987396459885, 'model_time': 90.96925735473633, 'generation_time': 191.70650029182434, 'eval_time': 0.13181018829345703, 'model_vertices': 786, 'model_edges': 5120}
+Finished sample 10 of 17 	 {'idx': 10, 'hpwl_normalized': 30.311901092529297, 'hpwl_rescaled': 790.9146728515625, 'macro_hpwl_normalized': 30.311901092529297, 'macro_hpwl_rescaled': 790.9146118164062, 'legality_2': 0.9999884185455872, 'macro_legality': 0.9999884185455872, 'original_hpwl_normalized': 131.49900817871094, 'hpwl_ratio': 0.23051049215013508, 'model_time': 88.87665700912476, 'generation_time': 181.9705855846405, 'eval_time': 0.060504913330078125, 'model_vertices': 373, 'model_edges': 1378}
+Finished sample 11 of 17 	 {'idx': 11, 'hpwl_normalized': 84.98709869384766, 'hpwl_rescaled': 2916.93212890625, 'macro_hpwl_normalized': 84.98710632324219, 'macro_hpwl_rescaled': 2916.93212890625, 'legality_2': 0.9998500088317169, 'macro_legality': 0.9998500088317169, 'original_hpwl_normalized': 286.1386413574219, 'hpwl_ratio': 0.2970137073786146, 'model_time': 90.6722502708435, 'generation_time': 187.3082947731018, 'eval_time': 0.10868954658508301, 'model_vertices': 651, 'model_edges': 3758}
+Finished sample 12 of 17 	 {'idx': 12, 'hpwl_normalized': 33.58770751953125, 'hpwl_rescaled': 951.046142578125, 'macro_hpwl_normalized': 33.58770751953125, 'macro_hpwl_rescaled': 951.0462036132812, 'legality_2': 0.999852218490366, 'macro_legality': 0.999852218490366, 'original_hpwl_normalized': 118.50689697265625, 'hpwl_ratio': 0.28342407385184615, 'model_time': 90.77284169197083, 'generation_time': 187.1942548751831, 'eval_time': 0.08328127861022949, 'model_vertices': 424, 'model_edges': 1730}
+Finished sample 13 of 17 	 {'idx': 13, 'hpwl_normalized': 79.00006103515625, 'hpwl_rescaled': 2393.07177734375, 'macro_hpwl_normalized': 79.00006103515625, 'macro_hpwl_rescaled': 2393.07177734375, 'legality_2': 0.9999921977709032, 'macro_legality': 0.9999921977709032, 'original_hpwl_normalized': 229.62841796875, 'hpwl_ratio': 0.3440343391901403, 'model_time': 93.39531803131104, 'generation_time': 190.535058259964, 'eval_time': 0.10097980499267578, 'model_vertices': 614, 'model_edges': 4680}
+Finished sample 14 of 17 	 {'idx': 14, 'hpwl_normalized': 25.798446655273438, 'hpwl_rescaled': 880.2554931640625, 'macro_hpwl_normalized': 25.798446655273438, 'macro_hpwl_rescaled': 880.255615234375, 'legality_2': 0.9996702689309471, 'macro_legality': 0.9996702689309471, 'original_hpwl_normalized': 103.0477294921875, 'hpwl_ratio': 0.2503543433941388, 'model_time': 90.57372570037842, 'generation_time': 184.49115800857544, 'eval_time': 0.07869744300842285, 'model_vertices': 393, 'model_edges': 1546}
+Finished sample 15 of 17 	 {'idx': 15, 'hpwl_normalized': 149.93832397460938, 'hpwl_rescaled': 6127.18603515625, 'macro_hpwl_normalized': 149.93832397460938, 'macro_hpwl_rescaled': 6127.18603515625, 'legality_2': 0.9990398128976193, 'macro_legality': 0.9990398128976193, 'original_hpwl_normalized': 414.10162353515625, 'hpwl_ratio': 0.36208098556725404, 'model_time': 91.73479509353638, 'generation_time': 188.93533635139465, 'eval_time': 0.08939194679260254, 'model_vertices': 458, 'model_edges': 4452}
+Finished sample 16 of 17 	 {'idx': 16, 'hpwl_normalized': 85.99942016601562, 'hpwl_rescaled': 3151.0126953125, 'macro_hpwl_normalized': 85.99942016601562, 'macro_hpwl_rescaled': 3151.0126953125, 'legality_2': 0.9999985206115793, 'macro_legality': 0.9999985206115793, 'original_hpwl_normalized': 212.91769409179688, 'hpwl_ratio': 0.4039092219782261, 'model_time': 91.673819065094, 'generation_time': 191.73573994636536, 'eval_time': 0.12837529182434082, 'model_vertices': 760, 'model_edges': 4622}
+Finished sample 17 of 17 	 {'idx': 17, 'hpwl_normalized': 46.49439239501953, 'hpwl_rescaled': 1523.77294921875, 'macro_hpwl_normalized': 46.49439239501953, 'macro_hpwl_rescaled': 1523.7728271484375, 'legality_2': 0.9998562392179414, 'macro_legality': 0.9998562392179414, 'original_hpwl_normalized': 124.75616455078125, 'hpwl_ratio': 0.37268212406525425, 'model_time': 89.69819140434265, 'generation_time': 182.8626148700714, 'eval_time': 0.060774803161621094, 'model_vertices': 285, 'model_edges': 1746}
+──────────────────────────────────── Step 0 ────────────────────────────────────
+idx 8.76 / hpwl_normalized 101.25 / hpwl_rescaled 2567.89 / 
+macro_hpwl_normalized 101.25 / macro_hpwl_rescaled 2567.89 / legality_2 1 / 
+macro_legality 1 / original_hpwl_normalized 277.68 / hpwl_ratio 0.35 / 
+model_time 90.12 / generation_time 184.48 / eval_time 0.08 / model_vertices 
+404.06 / model_edges 2476.35 / num_vertices 916.06 / num_edges 2.1e5 / lambda_2 
+0.03 / sweep/cost 2567.89 / sweep/macro_cost 2567.89
+
