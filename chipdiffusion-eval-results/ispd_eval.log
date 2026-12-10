@@ -1,0 +1,173 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/utils.py:603: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  x = (torch.tensor(x, dtype=torch.float32) - chip_offset)/scale
+
+ENCODER USED IN ATTGNN True
+saving checkpoints to: logs/diffusion_debug/ispd2005.eval_macros.eval_macro_only.300
+family: continuous_diffusion
+task: ispd2005.eval_macros
+num_classes: 10
+method: eval_macro_only
+seed: 300
+log_dir: logs/diffusion_debug
+from_checkpoint: large-v2/large-v2.ckpt
+param_sweep: false
+logger:
+  filter: .*
+  wandb: false
+  wandb_entity: <your name here>
+  wandb_project: <your project here>
+implementation: custom
+model:
+  mask_key: is_ports
+  use_mask_as_input: true
+  max_diffusion_steps: 1000
+  noise_schedule: cosine
+  t_encoding_type: sinusoid
+  t_encoding_dim: 32
+  beta_1: 0.0001
+  beta_T: 0.02
+  backbone: att_gnn
+  backbone_params:
+    edge_features: 4
+    cond_node_features: 2
+    hidden_size: 256
+    hidden_node_features:
+    - 256
+    - 256
+    - 256
+    attention_node_features:
+    - 256
+    - 256
+    - 256
+    layers_per_block: 2
+    input_encoding_dim: 32
+    dropout: 0.0
+    num_heads: 4
+    mlp_num_layers: 2
+    mlp_size_factor: 4
+    ff_num_layers: 2
+    ff_size_factor: 1
+    att_implementation: flash
+    dir_att_input: true
+    conv_params:
+      layer_type: gat
+      heads: 4
+      concat: true
+    in_node_features: 2
+    out_node_features: 2
+    t_encoding_dim: 32
+    device: cuda
+    mask_key: is_ports
+  guidance_mode: opt
+  guidance_step: 1000
+  forward_guidance_weight: 0.0
+  grad_descent_rate: 0.008
+  grad_descent_steps: 20
+  hpwl_guidance_weight: 0.0016
+  alpha_init: 0.0
+  alpha_lr: 0.0005
+  alpha_critical_factor: 0.5
+  legality_potential_target: 0.0001
+  use_adam: true
+  legality_softmax_factor_min: 10.0
+  legality_softmax_factor_max: 20.0
+  legality_softmax_critical_factor: 0.1
+  num_classes: 10
+  input_shape:
+  - 211447
+  - 2
+  device: cuda
+cluster:
+  is_cluster: false
+  num_clusters: 512
+  verbose: false
+  cached_clusters: false
+legalization:
+  mode: opt
+  softmax_min: 5.0
+  softmax_max: 50.0
+  step_size: 0.002
+  grad_descent_steps: 20000
+  save_videos: false
+  save_timeseries: false
+  softmax_critical_factor: 0.1
+  hpwl_weight: 0.00012
+  alpha_init: 1.0
+  alpha_lr: 0.008
+  legality_potential_target: 0
+  use_adam: true
+val_batch_size: 64
+sc_halo: 1.0
+macros_only: true
+cached_macros: false
+eval_samples: 0
+eval_policy_algorithm: open_loop
+eval_policy:
+  num_iterations: 5
+  num_clusters: 512
+  sc_placement_algorithm: sgd
+  verbose: false
+  save_plots: false
+  save_videos: false
+  sc_placement_params:
+    lr: 0.02
+    grad_descent_steps: 128
+    legality_guidance_weight: 0.0
+    hpwl_guidance_weight: 1.0
+    softmax_min: 5.0
+    softmax_max: 50.0
+edge_dropout: 0
+scatter_plots:
+- - lambda_2
+  - legality_2
+- - lambda_2
+  - hpwl_ratio
+- - hpwl_ratio
+  - legality_2
+- - original_hpwl_normalized
+  - hpwl_normalized
+show_intermediate_every: 200
+num_output_samples: 7
+train_data_limit: none
+val_data_limit: none
+num_params: 6285058
+train_dataset: 0
+val_dataset: 7
+
+loading checkpoint from logs/diffusion_debug/large-v2/large-v2.ckpt
+successfully loaded step
+successfully loaded state dict for model
+successfully loaded optim
+successfully loaded grad_scaler
+model has 6285058 params
+==== Start Eval on Device: cuda ====
+generating output samples
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/torch_geometric/warnings.py:17: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+
+Finished sample 1 of 7 	 {'idx': 0, 'hpwl_normalized': 169.8217010498047, 'hpwl_rescaled': 907.3773193359375, 'macro_hpwl_normalized': 169.8217010498047, 'macro_hpwl_rescaled': 907.3772583007812, 'legality_2': 0.9872735071324569, 'macro_legality': 0.9872735071324569, 'original_hpwl_normalized': 266.4090576171875, 'hpwl_ratio': 0.6374471745394912, 'model_time': 92.1996681690216, 'generation_time': 191.25544571876526, 'eval_time': 0.09773063659667969, 'model_vertices': 543, 'model_edges': 14584}
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/torch_geometric/warnings.py:17: UserWarning: The usage of `scatter(reduce='max')` can be accelerated via the 'torch-scatter' package, but it was not found
+  warnings.warn(message)
+
+Finished sample 2 of 7 	 {'idx': 1, 'hpwl_normalized': 549.0654296875, 'hpwl_rescaled': 3856.424072265625, 'macro_hpwl_normalized': 549.0654296875, 'macro_hpwl_rescaled': 3856.424072265625, 'legality_2': 0.9708002555896812, 'macro_legality': 0.9708002555896812, 'original_hpwl_normalized': 526.4466552734375, 'hpwl_ratio': 1.0429649883563497, 'model_time': 94.25980591773987, 'generation_time': 194.02482628822327, 'eval_time': 0.09343385696411133, 'model_vertices': 566, 'model_edges': 18938}
+Finished sample 3 of 7 	 {'idx': 2, 'hpwl_normalized': 475.07061767578125, 'hpwl_rescaled': 5525.01953125, 'macro_hpwl_normalized': 475.07061767578125, 'macro_hpwl_rescaled': 5525.01953125, 'legality_2': 0.9972251971768302, 'macro_legality': 0.9972251971768302, 'original_hpwl_normalized': 669.450927734375, 'hpwl_ratio': 0.7096421828610565, 'model_time': 92.67478060722351, 'generation_time': 191.1390528678894, 'eval_time': 0.12303423881530762, 'model_vertices': 723, 'model_edges': 23402}
+Finished sample 4 of 7 	 {'idx': 3, 'hpwl_normalized': 493.1154479980469, 'hpwl_rescaled': 5733.3759765625, 'macro_hpwl_normalized': 493.1154479980469, 'macro_hpwl_rescaled': 5733.37646484375, 'legality_2': 0.9956967784198245, 'macro_legality': 0.9956967784198245, 'original_hpwl_normalized': 766.599853515625, 'hpwl_ratio': 0.6432501203028159, 'model_time': 105.26997566223145, 'generation_time': 226.68975472450256, 'eval_time': 0.24729132652282715, 'model_vertices': 1329, 'model_edges': 28864}
+Finished sample 5 of 7 	 {'idx': 4, 'hpwl_normalized': 49.514766693115234, 'hpwl_rescaled': 264.61328125, 'macro_hpwl_normalized': 49.5147705078125, 'macro_hpwl_rescaled': 264.61328125, 'legality_2': 0.9964314212252859, 'macro_legality': 0.9964314212252859, 'original_hpwl_normalized': 61.26948547363281, 'hpwl_ratio': 0.8081472581391891, 'model_time': 91.26123189926147, 'generation_time': 188.63742518424988, 'eval_time': 0.09206986427307129, 'model_vertices': 560, 'model_edges': 5952}
+Finished sample 6 of 7 	 {'idx': 6, 'hpwl_normalized': 246.313720703125, 'hpwl_rescaled': 3415.74072265625, 'macro_hpwl_normalized': 246.313720703125, 'macro_hpwl_rescaled': 3415.74072265625, 'legality_2': 0.9953951920640879, 'macro_legality': 0.9953951920640879, 'original_hpwl_normalized': 406.9193115234375, 'hpwl_ratio': 0.6053134214273779, 'model_time': 102.9204170703888, 'generation_time': 223.26534748077393, 'eval_time': 0.24228286743164062, 'model_vertices': 1293, 'model_edges': 32686}
+Finished sample 7 of 7 	 {'idx': 7, 'hpwl_normalized': 803.68994140625, 'hpwl_rescaled': 12961.1240234375, 'macro_hpwl_normalized': 803.6898803710938, 'macro_hpwl_rescaled': 12961.125, 'legality_2': 0.9844990040628387, 'macro_legality': 0.9844990040628387, 'original_hpwl_normalized': 1664.86083984375, 'hpwl_ratio': 0.48273700850677564, 'model_time': 1649.962590932846, 'generation_time': 3338.972889661789, 'eval_time': 1.6902399063110352, 'model_vertices': 8170, 'model_edges': 223314}
+──────────────────────────────────── Step 0 ────────────────────────────────────
+idx 3.29 / hpwl_normalized 398.08 / hpwl_rescaled 4666.24 / 
+macro_hpwl_normalized 398.08 / macro_hpwl_rescaled 4666.24 / legality_2 0.99 / 
+macro_legality 0.99 / original_hpwl_normalized 623.14 / hpwl_ratio 0.7 / 
+model_time 318.36 / generation_time 650.57 / eval_time 0.37 / model_vertices 
+1883.43 / model_edges 5e4 / num_vertices 7.1e5 / num_edges 4.2e6 / lambda_2 
+1.6e-3 / sweep/cost 2.6e5 / sweep/macro_cost 4e5
+
