@@ -5,7 +5,7 @@ Upstream and project code used for the results in this repository:
 - [ChipDiffusion](chipdiffusion/README.md) — [paper](https://proceedings.mlr.press/v267/lee25y.html)
 - [mPL-chip-diffusion](mPL-chip-diffusion/) — multi-level (hierarchical) ChipDiffusion placement
 
-For a fresh checkout, use `git clone --recurse-submodules <this-project-url>`, or run `git submodule update --init --recursive` after cloning.
+For a fresh checkout, use `git clone --recurse-submodules https://github.com/AVDestroyer/cs259-project.git`, or run `git submodule update --init --recursive` after cloning.
 
 Start each command block from the parent project directory on a machine with a CUDA GPU and Conda. ChipDiffusion supplies `environment.yaml` (Python 3.10.4, PyTorch 2.2.1).
 
