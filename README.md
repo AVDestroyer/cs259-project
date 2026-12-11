@@ -23,6 +23,27 @@ CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python diffusion/train_graph.py method=finet
 
 The `v1` generator defaults to 40,000 training and 2,000 validation circuits. Pretraining runs for 3,000,000 steps; the `v2` fine-tuning command uses its 3,000,000-step checkpoint and runs for the paper's reported 250,000 steps. The upstream `finetune` config defaults to 500,000 steps, so the explicit override matches the paper's training budget. The upstream README also gives `v0` generation for dataset ablations and evaluation commands for IBM/ISPD benchmarks. Check that fine-tuning prints `successfully loaded state dict for model` before continuing; otherwise it may start from random weights.
 
+### Download Large+v2 checkpoint
+
+ChipDiffusion releases the *Large+v2* weights on [Google Drive](https://drive.google.com/drive/folders/16b8RkVwMqcrlV_55JKwgprv-DevZOX8v?usp=sharing). Place the `large-v2` directory under ChipDiffusion's `logs/diffusion_debug/` so eval and fine-tune commands can use `from_checkpoint=large-v2/large-v2.ckpt`. For mPL scripts, also copy or symlink that directory into `mPL-chip-diffusion/checkpoints/`.
+
+```bash
+cd chipdiffusion
+conda activate chipdiffusion
+# requires: pip install gdown
+mkdir -p logs/diffusion_debug
+gdown --folder "https://drive.google.com/drive/folders/16b8RkVwMqcrlV_55JKwgprv-DevZOX8v" \
+  -O logs/diffusion_debug
+# Expect: logs/diffusion_debug/large-v2/large-v2.ckpt and config.yaml
+ls -l logs/diffusion_debug/large-v2/
+
+# For mPL-chip-diffusion:
+mkdir -p ../mPL-chip-diffusion/checkpoints
+ln -sfn "$(pwd)/logs/diffusion_debug/large-v2" ../mPL-chip-diffusion/checkpoints/large-v2
+```
+
+If the checkpoint loads correctly, training and evaluation print `successfully loaded state dict for model`. A message of only `successfully loaded model` usually means random weights were used instead (often from a config mismatch).
+
 ### PEKO and PEKU synthetic data
 
 From the parent project directory, after creating the ChipDiffusion Conda environment above:
@@ -40,7 +61,7 @@ Fine-tune the released *Large+v2* checkpoint on either dataset for 100,000 steps
 ```bash
 cd chipdiffusion
 conda activate chipdiffusion
-# Place the released large-v2 weights at logs/diffusion_debug/large-v2/large-v2.ckpt
+# Assumes Large+v2 was downloaded as above
 CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python diffusion/train_graph.py \
   method=finetune_large task=peko.61 mode@_global_=finetune \
   from_checkpoint=large-v2/large-v2.ckpt train_steps=100000 \
@@ -165,7 +186,7 @@ done
 
 ## Reproducing repository results
 
-The checked-in result directories are listed below. Commands assume the ChipDiffusion Conda env is active and that IBM/ISPD graphs were prepared as in **Benchmarks: IBM and ISPD2005** above. Place the released [*Large+v2*](https://drive.google.com/drive/folders/16b8RkVwMqcrlV_55JKwgprv-DevZOX8v?usp=sharing) checkpoint at `chipdiffusion/logs/diffusion_debug/large-v2/large-v2.ckpt` (and copy/symlink that directory to `mPL-chip-diffusion/checkpoints/large-v2/` for mPL scripts).
+The checked-in result directories are listed below. Commands assume the ChipDiffusion Conda env is active, IBM/ISPD graphs were prepared as in **Benchmarks: IBM and ISPD2005**, and *Large+v2* was installed as in **Download Large+v2 checkpoint**.
 
 Shared macros-only eval overrides:
 
