@@ -194,7 +194,20 @@ Per-circuit diffusion times from each run's `timings.csv` (legalization included
 
 For the *Large+v2* timed run that rebuilt clusters, mean hMetis **cluster** time was **387.7 s** and mean **hierarchy** time was **21.8 s** (18 circuits; `ibm07` hierarchy failed before level 64).
 
-### 2.7 mPL takeaway
+### 2.7 Multilevel vs flat average HPWL
+
+Mean normalized HPWL on the **shared-17** IBM circuits (excludes `ibm07`, where mpl64 is unavailable). Δ% is vs that model’s own flat-512 average.
+
+| Model | flat-512 | mpl256 | vs flat % | mpl128 | vs flat % | mpl64 | vs flat % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Large+v2 | 11435.4 | 11100.5 | -2.93 | 11006.9 | -3.75 | 11098.2 | -2.95 |
+| PEKO | 14310.5 | 13738.9 | -3.99 | 13722.8 | -4.11 | 13572.4 | -5.16 |
+| PEKU | 12469.2 | 12267.5 | -1.62 | 12409.2 | -0.48 | 12503.9 | 0.28 |
+| Mean Δ% (3 models) | — | — | -2.85 | — | -2.78 | — | -2.61 |
+
+On average across the three checkpoints, multilevel starts cut HPWL by roughly **2.6–2.9%** vs flat. Per model, the best multilevel vs flat is **mpl128 (−3.75%)** for Large+v2, **mpl64 (−5.16%)** for PEKO, and **mpl256 (−1.62%)** for PEKU.
+
+### 2.8 mPL takeaway
 
 - On shared-17 IBM circuits with *Large+v2*, mean normalized HPWL: flat **11435.4**, mpl256 **11100.5**, mpl128 **11006.9**, mpl64 **11098.2** (best multilevel start **mpl128** at **-3.75%** vs flat).
 
