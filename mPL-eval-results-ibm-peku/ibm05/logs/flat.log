@@ -1,0 +1,38 @@
+ENCODER USED IN ATTGNN True
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "start": 512,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 1000,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peku.61.finetune_large.61/best.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm05/hierarchy",
+  "stages": [
+    {
+      "level": 512,
+      "kind": "fresh",
+      "normalized_hpwl": 10519.406628474273,
+      "legality": 0.8542308751005827,
+      "boundary_violations": 0,
+      "vertices": 512
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 10899.434061274864,
+    "legality": 0.9999996699502218,
+    "boundary_violations": 67,
+    "vertices": 512
+  },
+  "elapsed_seconds": 55.7077180010092
+}

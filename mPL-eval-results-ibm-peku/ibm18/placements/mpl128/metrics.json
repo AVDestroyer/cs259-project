@@ -1,0 +1,65 @@
+{
+  "start": 128,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 800,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peku.61.finetune_large.61/best.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm18/hierarchy",
+  "stages": [
+    {
+      "level": 128,
+      "kind": "fresh",
+      "normalized_hpwl": 12296.643718862273,
+      "legality": 0.8290443327637341,
+      "boundary_violations": 19,
+      "vertices": 413
+    },
+    {
+      "level": 256,
+      "kind": "expanded",
+      "normalized_hpwl": 12296.643718862273,
+      "legality": 0.5770845084838828,
+      "boundary_violations": 1,
+      "vertices": 541
+    },
+    {
+      "level": 256,
+      "kind": "refined",
+      "normalized_hpwl": 14333.550205121952,
+      "legality": 0.8340399914161529,
+      "boundary_violations": 16,
+      "vertices": 541
+    },
+    {
+      "level": 512,
+      "kind": "expanded",
+      "normalized_hpwl": 14333.550205121952,
+      "legality": 0.5098881644629372,
+      "boundary_violations": 0,
+      "vertices": 797
+    },
+    {
+      "level": 512,
+      "kind": "refined",
+      "normalized_hpwl": 16253.6184173019,
+      "legality": 0.7824489026737791,
+      "boundary_violations": 0,
+      "vertices": 797
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 17879.559469771353,
+    "legality": 0.9999853322079523,
+    "boundary_violations": 57,
+    "vertices": 797
+  },
+  "elapsed_seconds": 88.3200014000031
+}

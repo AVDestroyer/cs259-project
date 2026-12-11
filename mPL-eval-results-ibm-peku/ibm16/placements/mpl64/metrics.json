@@ -1,0 +1,81 @@
+{
+  "start": 64,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 700,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peku.61.finetune_large.61/best.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm16/hierarchy",
+  "stages": [
+    {
+      "level": 64,
+      "kind": "fresh",
+      "normalized_hpwl": 16522.291895196773,
+      "legality": 0.7686299691509166,
+      "boundary_violations": 13,
+      "vertices": 522
+    },
+    {
+      "level": 128,
+      "kind": "expanded",
+      "normalized_hpwl": 16522.291895196773,
+      "legality": 0.6330512010944851,
+      "boundary_violations": 10,
+      "vertices": 586
+    },
+    {
+      "level": 128,
+      "kind": "refined",
+      "normalized_hpwl": 18143.828601536774,
+      "legality": 0.8078788698704746,
+      "boundary_violations": 20,
+      "vertices": 586
+    },
+    {
+      "level": 256,
+      "kind": "expanded",
+      "normalized_hpwl": 18143.828601536774,
+      "legality": 0.6507860895214106,
+      "boundary_violations": 9,
+      "vertices": 714
+    },
+    {
+      "level": 256,
+      "kind": "refined",
+      "normalized_hpwl": 19146.989654517267,
+      "legality": 0.7938824559096923,
+      "boundary_violations": 7,
+      "vertices": 714
+    },
+    {
+      "level": 512,
+      "kind": "expanded",
+      "normalized_hpwl": 19146.989654517267,
+      "legality": 0.6204825972933852,
+      "boundary_violations": 7,
+      "vertices": 970
+    },
+    {
+      "level": 512,
+      "kind": "refined",
+      "normalized_hpwl": 20010.296758521552,
+      "legality": 0.7520837580878015,
+      "boundary_violations": 6,
+      "vertices": 970
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 21278.981983925216,
+    "legality": 0.9987862343348964,
+    "boundary_violations": 71,
+    "vertices": 970
+  },
+  "elapsed_seconds": 92.9171375779988
+}

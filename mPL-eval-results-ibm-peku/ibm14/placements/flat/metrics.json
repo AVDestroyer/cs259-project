@@ -1,0 +1,33 @@
+{
+  "start": 512,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 1000,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peku.61.finetune_large.61/best.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm14/hierarchy",
+  "stages": [
+    {
+      "level": 512,
+      "kind": "fresh",
+      "normalized_hpwl": 16489.175937455904,
+      "legality": 0.760000434364075,
+      "boundary_violations": 2,
+      "vertices": 1126
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 17499.945434737572,
+    "legality": 0.9999865858153301,
+    "boundary_violations": 79,
+    "vertices": 1126
+  },
+  "elapsed_seconds": 105.00882627199462
+}

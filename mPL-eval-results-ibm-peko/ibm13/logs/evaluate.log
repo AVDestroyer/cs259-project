@@ -1,0 +1,48 @@
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "graph": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm13/data/processed/graph/raw.cluster512.v1/graph12.pickle",
+  "baseline": "flat",
+  "results": {
+    "flat": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-peko/ibm13/placements/flat/sample0.pkl",
+      "hpwl_normalized": 14970.048828125,
+      "hpwl_physical": 423857.5,
+      "legality": 0.9992026495192068,
+      "macro_legality": 0.9990821990454304,
+      "boundary_violations": 55,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.0
+    },
+    "mpl256": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-peko/ibm13/placements/mpl256/sample0.pkl",
+      "hpwl_normalized": 14977.12109375,
+      "hpwl_physical": 424035.40625,
+      "legality": 0.9975893980851435,
+      "macro_legality": 0.9990263390489659,
+      "boundary_violations": 43,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": 0.04197312776110795
+    },
+    "mpl128": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-peko/ibm13/placements/mpl128/sample0.pkl",
+      "hpwl_normalized": 14866.0224609375,
+      "hpwl_physical": 420913.6875,
+      "legality": 0.9969362935196483,
+      "macro_legality": 0.9981658122679866,
+      "boundary_violations": 59,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": -0.6945288215968848
+    },
+    "mpl64": {
+      "path": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm-peko/ibm13/placements/mpl64/sample0.pkl",
+      "hpwl_normalized": 14139.802734375,
+      "hpwl_physical": 400356.625,
+      "legality": 0.9947051194506502,
+      "macro_legality": 0.9981445996111014,
+      "boundary_violations": 53,
+      "max_fixed_port_displacement_normalized": 0.0,
+      "hpwl_change_vs_baseline_percent": -5.544522628477733
+    }
+  }
+}

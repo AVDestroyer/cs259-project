@@ -1,0 +1,236 @@
+==== OUTER START 2026-12-10T20:57:04+00:00 ====
+==== PEKO mPL START 2026-12-10T20:57:04+00:00 ====
+==== START 2026-12-10T20:57:04+00:00 ====
+cluster_root=/home/ubuntu/work/cs259-project/mPL-eval-results-ibm
+checkpoint=/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peko.61.finetune_large.61/best.ckpt
+config=/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml
+starts=512,256,128,64 total_calls=1000 seed=91 legalizer=scheduled
+==== ibm01 2026-12-10T20:57:04+00:00 ====
+ibm01 flat_seconds=36 rc=0
+ibm01 mpl256_seconds=36 rc=0
+ibm01 mpl128_seconds=37 rc=0
+ibm01 mpl64_seconds=39 rc=0
+ibm01,36,36,37,39,148,148,ok
+==== ibm02 2026-12-10T20:59:39+00:00 ====
+ibm02 flat_seconds=45 rc=0
+ibm02 mpl256_seconds=41 rc=0
+ibm02 mpl128_seconds=44 rc=0
+ibm02 mpl64_seconds=45 rc=0
+ibm02,45,41,44,45,175,175,ok
+==== ibm03 2026-12-10T21:02:43+00:00 ====
+ibm03 flat_seconds=42 rc=0
+ibm03 mpl256_seconds=41 rc=0
+ibm03 mpl128_seconds=43 rc=0
+ibm03 mpl64_seconds=43 rc=0
+ibm03,42,41,43,43,169,169,ok
+==== ibm04 2026-12-10T21:05:41+00:00 ====
+ibm04 flat_seconds=44 rc=0
+ibm04 mpl256_seconds=42 rc=0
+ibm04 mpl128_seconds=43 rc=0
+ibm04 mpl64_seconds=45 rc=0
+ibm04,44,42,43,45,174,174,ok
+==== ibm05 2026-12-10T21:08:44+00:00 ====
+ibm05 flat_seconds=59 rc=0
+ibm05 mpl256_seconds=47 rc=0
+ibm05 mpl128_seconds=49 rc=0
+ibm05 mpl64_seconds=51 rc=0
+ibm05,59,47,49,51,206,206,ok
+==== ibm06 2026-12-10T21:12:22+00:00 ====
+ibm06 flat_seconds=50 rc=0
+ibm06 mpl256_seconds=43 rc=0
+ibm06 mpl128_seconds=44 rc=0
+ibm06 mpl64_seconds=47 rc=0
+ibm06,50,43,44,47,184,184,ok
+==== ibm07 2026-12-10T21:15:36+00:00 ====
+ibm07 flat_seconds=57 rc=0
+ibm07 mpl256_seconds=46 rc=0
+ibm07 mpl128_seconds=48 rc=0
+ibm07 start=64 skipped (missing hierarchy level)
+ibm07,57,46,48,,151,151,partial
+==== ibm08 2026-12-10T21:18:18+00:00 ====
+ibm08 flat_seconds=70 rc=0
+ibm08 mpl256_seconds=52 rc=0
+ibm08 mpl128_seconds=54 rc=0
+ibm08 mpl64_seconds=55 rc=0
+ibm08,70,52,54,55,231,231,ok
+==== ibm09 2026-12-10T21:22:23+00:00 ====
+ibm09 flat_seconds=63 rc=0
+ibm09 mpl256_seconds=49 rc=0
+ibm09 mpl128_seconds=51 rc=0
+ibm09 mpl64_seconds=52 rc=0
+ibm09,63,49,51,52,215,215,ok
+==== ibm10 2026-12-10T21:26:11+00:00 ====
+ibm10 flat_seconds=82 rc=0
+ibm10 mpl256_seconds=61 rc=0
+ibm10 mpl128_seconds=64 rc=0
+ibm10 mpl64_seconds=65 rc=0
+ibm10,82,61,64,65,272,272,ok
+==== ibm11 2026-12-10T21:31:00+00:00 ====
+ibm11 flat_seconds=68 rc=0
+ibm11 mpl256_seconds=51 rc=0
+ibm11 mpl128_seconds=55 rc=0
+ibm11 mpl64_seconds=55 rc=0
+ibm11,68,51,55,55,229,229,ok
+==== ibm12 2026-12-10T21:35:03+00:00 ====
+ibm12 flat_seconds=96 rc=0
+ibm12 mpl256_seconds=66 rc=0
+ibm12 mpl128_seconds=69 rc=0
+ibm12 mpl64_seconds=71 rc=0
+ibm12,96,66,69,71,302,302,ok
+==== ibm13 2026-12-10T21:40:25+00:00 ====
+ibm13 flat_seconds=83 rc=0
+ibm13 mpl256_seconds=59 rc=0
+ibm13 mpl128_seconds=61 rc=0
+ibm13 mpl64_seconds=63 rc=0
+ibm13,83,59,61,63,266,266,ok
+==== ibm14 2026-12-10T21:45:08+00:00 ====
+ibm14 flat_seconds=108 rc=0
+ibm14 mpl256_seconds=77 rc=0
+ibm14 mpl128_seconds=78 rc=0
+ibm14 mpl64_seconds=80 rc=0
+ibm14,108,77,78,80,343,343,ok
+==== ibm15 2026-12-10T21:51:13+00:00 ====
+ibm15 flat_seconds=132 rc=0
+ibm15 mpl256_seconds=86 rc=0
+ibm15 mpl128_seconds=84 rc=0
+ibm15 mpl64_seconds=86 rc=0
+ibm15,132,86,84,86,388,388,ok
+==== ibm16 2026-12-10T21:58:08+00:00 ====
+ibm16 flat_seconds=145 rc=0
+ibm16 mpl256_seconds=94 rc=0
+ibm16 mpl128_seconds=93 rc=0
+ibm16 mpl64_seconds=96 rc=0
+ibm16,145,94,93,96,428,428,ok
+==== ibm17 2026-12-10T22:05:45+00:00 ====
+ibm17 flat_seconds=189 rc=0
+ibm17 mpl256_seconds=115 rc=0
+ibm17 mpl128_seconds=114 rc=0
+ibm17 mpl64_seconds=116 rc=0
+ibm17,189,115,114,116,534,534,ok
+==== ibm18 2026-12-10T22:15:17+00:00 ====
+ibm18 flat_seconds=155 rc=0
+ibm18 mpl256_seconds=92 rc=0
+ibm18 mpl128_seconds=92 rc=0
+ibm18 mpl64_seconds=93 rc=0
+ibm18,155,92,92,93,432,432,ok
+TOTAL_WALL_SECONDS=5155
+==== DONE 2026-12-10T22:22:59+00:00 ====
+==== PEKO mPL DONE 2026-12-10T22:22:59+00:00 ====
+==== PEKU mPL START 2026-12-10T22:22:59+00:00 ====
+==== START 2026-12-10T22:22:59+00:00 ====
+cluster_root=/home/ubuntu/work/cs259-project/mPL-eval-results-ibm
+checkpoint=/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peku.61.finetune_large.61/best.ckpt
+config=/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml
+starts=512,256,128,64 total_calls=1000 seed=91 legalizer=scheduled
+==== ibm01 2026-12-10T22:22:59+00:00 ====
+ibm01 flat_seconds=36 rc=0
+ibm01 mpl256_seconds=36 rc=0
+ibm01 mpl128_seconds=38 rc=0
+ibm01 mpl64_seconds=39 rc=0
+ibm01,36,36,38,39,149,150,ok
+==== ibm02 2026-12-10T22:25:36+00:00 ====
+ibm02 flat_seconds=46 rc=0
+ibm02 mpl256_seconds=40 rc=0
+ibm02 mpl128_seconds=43 rc=0
+ibm02 mpl64_seconds=45 rc=0
+ibm02,46,40,43,45,174,174,ok
+==== ibm03 2026-12-10T22:28:40+00:00 ====
+ibm03 flat_seconds=43 rc=0
+ibm03 mpl256_seconds=40 rc=0
+ibm03 mpl128_seconds=42 rc=0
+ibm03 mpl64_seconds=43 rc=0
+ibm03,43,40,42,43,168,168,ok
+==== ibm04 2026-12-10T22:31:37+00:00 ====
+ibm04 flat_seconds=44 rc=0
+ibm04 mpl256_seconds=41 rc=0
+ibm04 mpl128_seconds=42 rc=0
+ibm04 mpl64_seconds=44 rc=0
+ibm04,44,41,42,44,171,171,ok
+==== ibm05 2026-12-10T22:34:37+00:00 ====
+ibm05 flat_seconds=59 rc=0
+ibm05 mpl256_seconds=48 rc=0
+ibm05 mpl128_seconds=48 rc=0
+ibm05 mpl64_seconds=51 rc=0
+ibm05,59,48,48,51,206,206,ok
+==== ibm06 2026-12-10T22:38:14+00:00 ====
+ibm06 flat_seconds=50 rc=0
+ibm06 mpl256_seconds=43 rc=0
+ibm06 mpl128_seconds=46 rc=0
+ibm06 mpl64_seconds=45 rc=0
+ibm06,50,43,46,45,184,184,ok
+==== ibm07 2026-12-10T22:41:28+00:00 ====
+ibm07 flat_seconds=57 rc=0
+ibm07 mpl256_seconds=46 rc=0
+ibm07 mpl128_seconds=49 rc=0
+ibm07 start=64 skipped (missing hierarchy level)
+ibm07,57,46,49,,152,152,partial
+==== ibm08 2026-12-10T22:44:10+00:00 ====
+ibm08 flat_seconds=69 rc=0
+ibm08 mpl256_seconds=52 rc=0
+ibm08 mpl128_seconds=53 rc=0
+ibm08 mpl64_seconds=56 rc=0
+ibm08,69,52,53,56,230,231,ok
+==== ibm09 2026-12-10T22:48:14+00:00 ====
+ibm09 flat_seconds=64 rc=0
+ibm09 mpl256_seconds=47 rc=0
+ibm09 mpl128_seconds=50 rc=0
+ibm09 mpl64_seconds=53 rc=0
+ibm09,64,47,50,53,214,214,ok
+==== ibm10 2026-12-10T22:52:01+00:00 ====
+ibm10 flat_seconds=82 rc=0
+ibm10 mpl256_seconds=62 rc=0
+ibm10 mpl128_seconds=63 rc=0
+ibm10 mpl64_seconds=65 rc=0
+ibm10,82,62,63,65,272,272,ok
+==== ibm11 2026-12-10T22:56:50+00:00 ====
+ibm11 flat_seconds=68 rc=0
+ibm11 mpl256_seconds=51 rc=0
+ibm11 mpl128_seconds=54 rc=0
+ibm11 mpl64_seconds=55 rc=0
+ibm11,68,51,54,55,228,228,ok
+==== ibm12 2026-12-10T23:00:53+00:00 ====
+ibm12 flat_seconds=96 rc=0
+ibm12 mpl256_seconds=66 rc=0
+ibm12 mpl128_seconds=68 rc=0
+ibm12 mpl64_seconds=70 rc=0
+ibm12,96,66,68,70,300,300,ok
+==== ibm13 2026-12-10T23:06:13+00:00 ====
+ibm13 flat_seconds=83 rc=0
+ibm13 mpl256_seconds=60 rc=0
+ibm13 mpl128_seconds=61 rc=0
+ibm13 mpl64_seconds=64 rc=0
+ibm13,83,60,61,64,268,268,ok
+==== ibm14 2026-12-10T23:10:58+00:00 ====
+ibm14 flat_seconds=108 rc=0
+ibm14 mpl256_seconds=77 rc=0
+ibm14 mpl128_seconds=79 rc=0
+ibm14 mpl64_seconds=79 rc=0
+ibm14,108,77,79,79,343,343,ok
+==== ibm15 2026-12-10T23:17:03+00:00 ====
+ibm15 flat_seconds=132 rc=0
+ibm15 mpl256_seconds=84 rc=0
+ibm15 mpl128_seconds=84 rc=0
+ibm15 mpl64_seconds=86 rc=0
+ibm15,132,84,84,86,386,386,ok
+==== ibm16 2026-12-10T23:23:56+00:00 ====
+ibm16 flat_seconds=145 rc=0
+ibm16 mpl256_seconds=93 rc=0
+ibm16 mpl128_seconds=93 rc=0
+ibm16 mpl64_seconds=96 rc=0
+ibm16,145,93,93,96,427,427,ok
+==== ibm17 2026-12-10T23:31:33+00:00 ====
+ibm17 flat_seconds=189 rc=0
+ibm17 mpl256_seconds=114 rc=0
+ibm17 mpl128_seconds=115 rc=0
+ibm17 mpl64_seconds=114 rc=0
+ibm17,189,114,115,114,532,532,ok
+==== ibm18 2026-12-10T23:41:03+00:00 ====
+ibm18 flat_seconds=155 rc=0
+ibm18 mpl256_seconds=92 rc=0
+ibm18 mpl128_seconds=92 rc=0
+ibm18 mpl64_seconds=92 rc=0
+ibm18,155,92,92,92,431,431,ok
+TOTAL_WALL_SECONDS=5145
+==== DONE 2026-12-10T23:48:44+00:00 ====
+==== PEKU mPL DONE 2026-12-10T23:48:44+00:00 ====
+==== OUTER DONE 2026-12-10T23:48:44+00:00 ====

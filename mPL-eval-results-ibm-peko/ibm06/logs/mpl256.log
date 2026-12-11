@@ -1,0 +1,54 @@
+ENCODER USED IN ATTGNN True
+/home/ubuntu/work/cs259-project/chipdiffusion/diffusion/models.py:1433: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  t_vec = torch.tensor(t, device=x.device).expand(B)
+/home/ubuntu/miniconda3/envs/chipdiffusion/lib/python3.10/site-packages/wandb/apis/public.py:3111: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+{
+  "start": 256,
+  "refine": "diffusion",
+  "interpolation": "parent",
+  "seed": 91,
+  "full_steps": 900,
+  "refine_steps": 100,
+  "noise_t": 0.2,
+  "legalizer": "scheduled",
+  "device": "cuda",
+  "guidance_final": false,
+  "checkpoint": "/home/ubuntu/work/cs259-project/chipdiffusion/logs/diffusion_debug/peko.61.finetune_large.61/best.ckpt",
+  "config": "/home/ubuntu/work/cs259-project/mPL-chip-diffusion/checkpoints/large-v2/config.yaml",
+  "hierarchy": "/home/ubuntu/work/cs259-project/mPL-eval-results-ibm/ibm06/hierarchy",
+  "stages": [
+    {
+      "level": 256,
+      "kind": "fresh",
+      "normalized_hpwl": 5013.559496672187,
+      "legality": 0.7149166756920167,
+      "boundary_violations": 1,
+      "vertices": 434
+    },
+    {
+      "level": 512,
+      "kind": "expanded",
+      "normalized_hpwl": 5013.559496672187,
+      "legality": 0.6037064754528367,
+      "boundary_violations": 1,
+      "vertices": 690
+    },
+    {
+      "level": 512,
+      "kind": "refined",
+      "normalized_hpwl": 5809.5963309642975,
+      "legality": 0.6910195002850709,
+      "boundary_violations": 1,
+      "vertices": 690
+    }
+  ],
+  "denoiser_calls": 1000,
+  "final": {
+    "normalized_hpwl": 6532.343877248699,
+    "legality": 0.9999450348053273,
+    "boundary_violations": 39,
+    "vertices": 690
+  },
+  "elapsed_seconds": 40.051554631005274
+}
