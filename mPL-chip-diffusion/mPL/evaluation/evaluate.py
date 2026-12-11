@@ -78,6 +78,7 @@ def verify_hierarchy_graph(prepared, hierarchy: Path) -> None:
 def summarize_runs(root: Path, start: int, expected_calls: int, seeds: list[int]) -> dict:
     """Aggregate paired flat/mPL comparisons already written by this evaluator."""
     records = []
+    expected_guidance = None
     for seed in seeds:
         folder = root / f"seed_{seed}"
         flat_meta = json.loads((folder / "flat/metrics.json").read_text())
@@ -91,6 +92,15 @@ def summarize_runs(root: Path, start: int, expected_calls: int, seeds: list[int]
         for key in ("checkpoint", "config", "hierarchy", "legalizer"):
             if flat_meta[key] != mpl_meta[key]:
                 raise ValueError(f"{key} mismatch for seed {seed}")
+        flat_guidance = flat_meta.get("guidance", "none")
+        mpl_guidance = mpl_meta.get("guidance", "none")
+        if flat_guidance != mpl_guidance:
+            raise ValueError(f"guidance mode mismatch for seed {seed}")
+        if expected_guidance is not None and flat_guidance != expected_guidance:
+            raise ValueError("guidance mode differs across seeds")
+        expected_guidance = flat_guidance
+        if flat_guidance == "all" and flat_meta["guidance_gradient_steps"] != mpl_meta["guidance_gradient_steps"]:
+            raise ValueError(f"guidance optimization budget mismatch for seed {seed}")
         pre = json.loads((folder / "prelegalization.json").read_text())["results"]
         post = json.loads((folder / "postlegalization.json").read_text())["results"]
         records.append({
@@ -101,10 +111,13 @@ def summarize_runs(root: Path, start: int, expected_calls: int, seeds: list[int]
             "mpl_final_legality": post["mpl"]["legality"],
             "flat_seconds": flat_meta["elapsed_seconds"],
             "mpl_seconds": mpl_meta["elapsed_seconds"],
+            "flat_guidance_gradient_steps": flat_meta.get("guidance_gradient_steps", 0),
+            "mpl_guidance_gradient_steps": mpl_meta.get("guidance_gradient_steps", 0),
         })
     fields = [key for key in records[0] if key != "seed"]
     return {
         "start": start,
+        "guidance": expected_guidance,
         "denoiser_calls_per_method": expected_calls,
         "seeds": seeds,
         "mean": {key: statistics.mean(row[key] for row in records) for key in fields},

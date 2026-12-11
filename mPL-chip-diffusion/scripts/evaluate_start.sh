@@ -7,16 +7,19 @@ cd "$project_dir"
 
 usage() {
   cat <<'EOF'
-Usage: bash scripts/evaluate_start.sh --start 64|128|256 [--seed N ...] [--device cpu|cuda] [--guidance-final] [--output DIR]
+Usage: bash scripts/evaluate_start.sh --start 64|128|256 [--seed N ...] [--device cpu|cuda] [--guidance all|final|none] [--no-renoise] [--output DIR]
 
 Uses one prepared 512-cluster graph and its saved hierarchy. For each seed, runs
 flat ChipDiffusion and the selected mPL schedule with equal denoiser-call budgets,
 then compares placements before and after the same final legalization.
---guidance-final enables upstream opt guidance only for mPL's 512-level refinement.
-The flat baseline remains unguided.
+Both use upstream opt guidance on every diffusion step by default.
+With --guidance final, flat sampling is guided and only mPL's 512-level
+refinement is guided. Use --guidance none for the previous unguided comparison.
+--guidance-final is an alias for --guidance final.
+--no-renoise skips initial forward noise at each mPL refinement; reverse steps still run.
 
 Environment options: PYTHON_BIN, GRAPH_DIR, GRAPH_INDEX, HIERARCHY_DIR,
-CHECKPOINT, CONFIG, TOTAL_DENOISER_CALLS, REFINE_STEPS, NOISE_T,
+CHECKPOINT, CONFIG, TOTAL_DENOISER_CALLS, REFINE_STEPS, NOISE_T, RENOISE (1|0),
 INTERPOLATION (parent|weighted), LEGALIZER (scheduled|none), LEGALIZE_STEPS.
 EOF
 }
@@ -24,20 +27,23 @@ EOF
 start=""
 seeds=()
 device="${DEVICE:-cuda}"
-guidance_final=0
+guidance="${GUIDANCE:-all}"
+renoise="${RENOISE:-1}"
 output_dir=""
 while (($#)); do
   case "$1" in
-    --start|--seed|--device|--output)
+    --start|--seed|--device|--output|--guidance)
       if (($# < 2)); then echo "Missing value for $1" >&2; exit 2; fi
       case "$1" in
         --start) start="$2" ;;
         --seed) seeds+=("$2") ;;
         --device) device="$2" ;;
         --output) output_dir="$2" ;;
+        --guidance) guidance="$2" ;;
       esac
       shift 2 ;;
-    --guidance-final) guidance_final=1; shift ;;
+    --guidance-final) guidance=final; shift ;;
+    --no-renoise) renoise=0; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
@@ -49,6 +55,14 @@ if [[ ! "$start" =~ ^(64|128|256)$ ]]; then
 fi
 if [[ "$device" != cpu && "$device" != cuda ]]; then
   echo "--device must be cpu or cuda" >&2
+  exit 2
+fi
+if [[ ! "$guidance" =~ ^(all|final|none)$ ]]; then
+  echo "--guidance must be all, final, or none" >&2
+  exit 2
+fi
+if [[ ! "$renoise" =~ ^(0|1)$ ]]; then
+  echo "RENOISE must be 0 or 1" >&2
   exit 2
 fi
 if ((${#seeds[@]} == 0)); then seeds=(91); fi
@@ -68,7 +82,13 @@ noise_t="${NOISE_T:-0.2}"
 interpolation="${INTERPOLATION:-parent}"
 legalizer="${LEGALIZER:-scheduled}"
 legalize_steps="${LEGALIZE_STEPS:-5000}"
-output_dir="${output_dir:-$project_dir/mPL/vcycle/data/eval-start$start}"
+renoise_suffix=""
+no_renoise_args=()
+if [[ "$renoise" == 0 ]]; then
+  renoise_suffix="-no-renoise"
+  no_renoise_args=(--no-renoise)
+fi
+output_dir="${output_dir:-$project_dir/mPL/vcycle/data/eval-start${start}-guidance-${guidance}${renoise_suffix}}"
 graph="$graph_dir/graph${graph_index}.pickle"
 placement="$graph_dir/output${graph_index}.pickle"
 
@@ -111,17 +131,14 @@ for seed in "${seeds[@]}"; do
       method_start="$start"
       full_steps="$mpl_full_steps"
     fi
-    guidance_args=()
-    if [[ "$method" == mpl && "$guidance_final" == 1 ]]; then
-      guidance_args+=(--guidance-final)
-    fi
     "$python_bin" mPL/vcycle/main.py \
       --hierarchy "$hierarchy_dir" --checkpoint "$checkpoint" --config "$config" \
       --start "$method_start" --full-steps "$full_steps" \
       --refine-steps "$refine_steps" --noise-t "$noise_t" \
       --interpolation "$interpolation" --legalizer "$legalizer" \
       --legalize-steps "$legalize_steps" --seed "$seed" --device "$device" \
-      "${guidance_args[@]}" \
+      --guidance "$guidance" \
+      "${no_renoise_args[@]}" \
       --output "$seed_dir/$method"
   done
   "$python_bin" mPL/evaluation/evaluate.py \

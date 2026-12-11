@@ -11,7 +11,15 @@ hmetis_bin="${HMETIS_BIN:-$project_dir/initialize/data/tools/hmetis}"
 graph_dir="${GRAPH_DIR:-$project_dir/initialize/data/processed/graph/$(basename "$benchmark_dir").cluster512.v1}"
 graph_index="${GRAPH_INDEX:-0}"
 hierarchy_dir="${HIERARCHY_DIR:-$project_dir/mPL/hierarchy/data}"
-output_dir="${OUTPUT_DIR:-$project_dir/mPL/vcycle/data}"
+guidance="${GUIDANCE:-all}"
+renoise="${RENOISE:-1}"
+renoise_suffix=""
+no_renoise_args=()
+if [[ "$renoise" == 0 ]]; then
+  renoise_suffix="-no-renoise"
+  no_renoise_args=(--no-renoise)
+fi
+output_dir="${OUTPUT_DIR:-$project_dir/mPL/vcycle/data/pipeline-guidance-${guidance}${renoise_suffix}}"
 device="${DEVICE:-cuda}"
 seed="${SEED:-91}"
 noise_t="${NOISE_T:-0.2}"
@@ -23,6 +31,15 @@ interpolation="${INTERPOLATION:-parent}"
 run_interpolation_controls="${RUN_INTERPOLATION_CONTROLS:-0}"
 run_weighted="${RUN_WEIGHTED:-0}"
 prepare_inputs="${PREPARE_INPUTS:-1}"
+
+if [[ ! "$guidance" =~ ^(all|final|none)$ ]]; then
+  echo "GUIDANCE must be all, final, or none" >&2
+  exit 2
+fi
+if [[ ! "$renoise" =~ ^(0|1)$ ]]; then
+  echo "RENOISE must be 0 or 1" >&2
+  exit 2
+fi
 
 if [[ "$prepare_inputs" == "1" ]]; then
   "$python_bin" initialize/prepare_ibm.py \
@@ -56,6 +73,8 @@ for start in 512 256 128 64; do
     --hierarchy "$hierarchy_dir" --start "$start" --refine diffusion \
     --interpolation "$interpolation" --noise-t "$noise_t" \
     --full-steps "$full_steps" --refine-steps "$refine_steps" \
+    --guidance "$guidance" \
+    "${no_renoise_args[@]}" \
     --legalizer "$legalizer" --legalize-steps "$legalize_steps" \
     --seed "$seed" --device "$device" --output "$output_dir/$name"
   samples+=(--sample "$name=$output_dir/$name/sample0.pkl")
@@ -67,6 +86,8 @@ if [[ "$run_interpolation_controls" == "1" ]]; then
     "$python_bin" mPL/vcycle/main.py \
       --hierarchy "$hierarchy_dir" --start "$start" --refine none \
       --interpolation parent --full-steps "$total_calls" \
+      --guidance "$guidance" \
+      "${no_renoise_args[@]}" \
       --legalizer "$legalizer" --legalize-steps "$legalize_steps" \
       --seed "$seed" --device "$device" --output "$output_dir/$name"
     samples+=(--sample "$name=$output_dir/$name/sample0.pkl")
@@ -86,6 +107,8 @@ if [[ "$run_weighted" == "1" ]]; then
       --hierarchy "$hierarchy_dir" --start "$start" --refine diffusion \
       --interpolation weighted --noise-t "$noise_t" \
       --full-steps "$full_steps" --refine-steps "$refine_steps" \
+      --guidance "$guidance" \
+      "${no_renoise_args[@]}" \
       --legalizer "$legalizer" --legalize-steps "$legalize_steps" \
       --seed "$seed" --device "$device" --output "$output_dir/$name"
     samples+=(--sample "$name=$output_dir/$name/sample0.pkl")

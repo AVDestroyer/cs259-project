@@ -136,14 +136,14 @@ def expand_weighted(coarse_x: Tensor, parent: Tensor, fine_cond: Data, fine_inpu
 
 
 def load_model(config_path: Path, checkpoint_path: Path, device: torch.device, vertices: int,
-               guidance_final: bool = False):
+               guidance: str = "all"):
     from omegaconf import OmegaConf, open_dict
 
     models = upstream_module("models")
     config = OmegaConf.load(config_path)
     if config.family != "continuous_diffusion":
         raise ValueError("the supplied checkpoint must use continuous_diffusion")
-    if guidance_final:
+    if guidance != "none":
         guidance_config = OmegaConf.load(OPT_GUIDANCE_CONFIG)
         config.model = OmegaConf.merge(config.model, guidance_config.model)
     with open_dict(config.model):
@@ -167,17 +167,20 @@ def fresh_sample(model, cond: Data, model_input: Tensor, steps: int) -> Tensor:
 
 
 @torch.no_grad()
-def partial_reverse(model, interpolated: Tensor, cond: Data, fixed_input: Tensor, noise_t: float, steps: int) -> Tensor:
-    """Start the upstream cosine reverse update at noise_t and finish near zero."""
+def partial_reverse(model, interpolated: Tensor, cond: Data, fixed_input: Tensor, noise_t: float,
+                    steps: int, renoise: bool = True) -> Tensor:
+    """Run the reverse schedule from noise_t, optionally without forward re-noising."""
     if not 0.0 < noise_t < 1.0 or steps < 1:
         raise ValueError("partial reverse needs 0 < noise_t < 1 and positive steps")
     scheduler = model._noise_scheduler
     batch_shape = (1, cond.num_nodes, 2)
     x_in = fixed_input.unsqueeze(0)
     mask = model.get_mask(x_in, cond)
-    epsilon = model._epsilon_dist.sample(batch_shape).squeeze(dim=-1)
-    t_start = torch.tensor([noise_t], device=interpolated.device, dtype=interpolated.dtype)
-    x = scheduler.add_noise(interpolated.unsqueeze(0), epsilon, t_start)
+    x = interpolated.unsqueeze(0)
+    if renoise:
+        epsilon = model._epsilon_dist.sample(batch_shape).squeeze(dim=-1)
+        t_start = torch.tensor([noise_t], device=interpolated.device, dtype=interpolated.dtype)
+        x = scheduler.add_noise(x, epsilon, t_start)
     x = torch.where(mask, x_in, x) if mask is not None else x
     scheduler.set_timesteps(steps)
     timesteps = torch.linspace(noise_t, 1e-4, steps + 1, device=interpolated.device)
@@ -229,8 +232,7 @@ def write_placement(directory: Path, normalized_x: Tensor, cond: Data, filename:
 
 def run(args: argparse.Namespace) -> dict:
     levels, parents = load_hierarchy(args.hierarchy, start=args.start)
-    if args.guidance_final and (args.start == 512 or args.refine != "diffusion"):
-        raise ValueError("--guidance-final requires a start below 512 and --refine diffusion")
+    guidance = "final" if args.guidance_final else args.guidance
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA was requested but is unavailable")
     device = torch.device(args.device)
@@ -245,20 +247,23 @@ def run(args: argparse.Namespace) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     start = args.start
     model = load_model(args.config, args.checkpoint, device, levels[start][0].num_nodes,
-                       guidance_final=args.guidance_final)
-    if args.guidance_final and not model.is_guided_sampling:
+                       guidance=guidance)
+    if guidance != "none" and not model.is_guided_sampling:
         raise ValueError("opt guidance configuration did not enable guided sampling")
-    model.is_guided_sampling = False
+    model.is_guided_sampling = guidance == "all" or (guidance == "final" and start == 512)
     stats = {"start": start, "refine": args.refine, "interpolation": args.interpolation,
              "seed": args.seed, "full_steps": args.full_steps, "refine_steps": args.refine_steps,
-             "noise_t": args.noise_t, "legalizer": args.legalizer, "device": str(device),
-             "guidance_final": args.guidance_final,
+             "noise_t": args.noise_t, "renoise": not args.no_renoise,
+             "legalizer": args.legalizer, "device": str(device),
+             "guidance": guidance, "guidance_gradient_steps": 0,
              "checkpoint": str(args.checkpoint.resolve()), "config": str(args.config.resolve()),
              "hierarchy": str(args.hierarchy.resolve()), "stages": [], "denoiser_calls": 0}
     t0 = time.monotonic()
     cond_cpu, input_cpu = levels[start]
     x = fresh_sample(model, cond_cpu.clone().to(device), input_cpu.to(device), args.full_steps)
     stats["denoiser_calls"] += args.full_steps
+    if model.is_guided_sampling:
+        stats["guidance_gradient_steps"] += args.full_steps * model.grad_descent_steps
     stats["stages"].append({"level": start, "kind": "fresh", **stage_metrics(x, cond_cpu)})
     torch.save(x.detach().cpu(), output / f"normalized_{start}_fresh.pt")
 
@@ -275,9 +280,12 @@ def run(args: argparse.Namespace) -> dict:
         stats["stages"].append({"level": fine, "kind": "expanded", **stage_metrics(x, cond_cpu)})
         torch.save(x.detach().cpu(), output / f"normalized_{fine}_expanded.pt")
         if args.refine == "diffusion":
-            model.is_guided_sampling = args.guidance_final and fine == 512
-            x = partial_reverse(model, x, cond, fixed_input, args.noise_t, args.refine_steps)
+            model.is_guided_sampling = guidance == "all" or (guidance == "final" and fine == 512)
+            x = partial_reverse(model, x, cond, fixed_input, args.noise_t, args.refine_steps,
+                                renoise=not args.no_renoise)
             stats["denoiser_calls"] += args.refine_steps
+            if model.is_guided_sampling:
+                stats["guidance_gradient_steps"] += args.refine_steps * model.grad_descent_steps
             stats["stages"].append({"level": fine, "kind": "refined", **stage_metrics(x, cond_cpu)})
             torch.save(x.detach().cpu(), output / f"normalized_{fine}_refined.pt")
     finest_cond_cpu, finest_input_cpu = levels[512]
@@ -315,10 +323,14 @@ def main() -> None:
     parser.add_argument("--start", type=int, choices=LEVELS, default=256,
                         help="512 gives the flat ChipDiffusion baseline")
     parser.add_argument("--refine", choices=("diffusion", "none"), default="diffusion")
+    parser.add_argument("--guidance", choices=("all", "final", "none"), default="all",
+                        help="upstream opt guidance on every stage (default), only at 512, or off")
     parser.add_argument("--guidance-final", action="store_true",
-                        help="use upstream opt guidance only during the 512-level refinement")
+                        help="alias for --guidance final")
     parser.add_argument("--interpolation", choices=("parent", "weighted"), default="parent")
     parser.add_argument("--noise-t", type=float, default=0.2)
+    parser.add_argument("--no-renoise", action="store_true",
+                        help="skip forward noise injection before each refinement reverse schedule")
     parser.add_argument("--full-steps", type=int, default=1000)
     parser.add_argument("--refine-steps", type=int, default=100)
     parser.add_argument("--legalizer", choices=("none", "scheduled"), default="scheduled")
